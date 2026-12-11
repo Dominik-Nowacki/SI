@@ -1,0 +1,158 @@
+package com.sample.rules
+
+// =====================================
+// DEKLARACJE TYP”W
+// =====================================
+
+declare Pytanie
+    id : String
+    tekstId : String
+end
+
+declare Odpowiedz
+    pytanieId : String
+    tak : Boolean
+end
+
+declare Rekomendacja
+    kreskowkaId : String
+end
+
+
+// =====================================
+// PYTANIE POCZ•TKOWE
+// =====================================
+
+rule "Pytanie poczatkowe"
+when
+    not Odpowiedz(pytanieId == "gra")
+    not Pytanie(id == "gra")
+then
+    Pytanie p = new Pytanie();
+    p.setId("gra");
+    p.setTekstId("q_game");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O NINTENDO
+// =====================================
+
+rule "Pytanie Nintendo"
+when
+    Odpowiedz(
+        pytanieId == "gra",
+        tak == true
+    )
+
+    not Odpowiedz(pytanieId == "nintendo")
+    not Pytanie(id == "nintendo")
+then
+    Pytanie p = new Pytanie();
+    p.setId("nintendo");
+    p.setTekstId("q_nintendo");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O ZWIERZ TA
+// =====================================
+
+rule "Pytanie o zwierzeta"
+when
+    Odpowiedz(
+        pytanieId == "gra",
+        tak == false
+    )
+
+    not Odpowiedz(pytanieId == "zwierzeta")
+    not Pytanie(id == "zwierzeta")
+then
+    Pytanie p = new Pytanie();
+    p.setId("zwierzeta");
+    p.setTekstId("q_animals");
+
+    insert(p);
+end
+
+
+// =====================================
+// USUWANIE ODPOWIEDZIANEGO PYTANIA
+// =====================================
+
+rule "Usun odpowiedziane pytanie"
+when
+    $p : Pytanie($id : id)
+
+    Odpowiedz(pytanieId == $id)
+then
+    delete($p);
+end
+
+
+// =====================================
+// REKOMENDACJE - GA£•è NINTENDO
+// =====================================
+
+rule "Rekomendacja Super Mario"
+when
+    Odpowiedz(pytanieId == "gra", tak == true)
+    Odpowiedz(pytanieId == "nintendo", tak == true)
+
+    not Rekomendacja(kreskowkaId == "super_mario")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("super_mario");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Sonic"
+when
+    Odpowiedz(pytanieId == "gra", tak == true)
+    Odpowiedz(pytanieId == "nintendo", tak == false)
+
+    not Rekomendacja(kreskowkaId == "sonic")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("sonic");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - GA£•è ZWIERZ TA
+// =====================================
+
+rule "Rekomendacja Swat Kats"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+
+    not Rekomendacja(kreskowkaId == "swat_kats")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("swat_kats");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Robotech"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+
+    not Rekomendacja(kreskowkaId == "robotech")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("robotech");
+
+    insert(r);
+end

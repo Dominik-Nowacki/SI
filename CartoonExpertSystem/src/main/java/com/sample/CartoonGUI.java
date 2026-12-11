@@ -14,6 +14,8 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 
@@ -25,6 +27,7 @@ public class CartoonGUI extends JFrame {
 
     private JLabel titleLabel;
     private JLabel questionLabel;
+    private JScrollPane questionScrollPane;
     private JLabel statusLabel;
 
     private JButton yesButton;
@@ -84,6 +87,18 @@ public class CartoonGUI extends JFrame {
 
         questionLabel.setFont(new Font("Arial", Font.PLAIN, 20));
 
+        // Przewijany obszar na pytanie / listê rekomendacji
+
+        questionScrollPane = new JScrollPane(
+            questionLabel,
+            ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED,
+            ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER
+        );
+
+        questionScrollPane.setBorder(BorderFactory.createEmptyBorder());
+
+        questionScrollPane.getVerticalScrollBar().setUnitIncrement(16);
+
         // Przyciski
 
         yesButton = new JButton("TAK");
@@ -117,7 +132,7 @@ public class CartoonGUI extends JFrame {
 
         mainPanel.add(titleLabel, BorderLayout.NORTH);
 
-        mainPanel.add(questionLabel, BorderLayout.CENTER);
+        mainPanel.add(questionScrollPane, BorderLayout.CENTER);
 
         mainPanel.add(buttonsPanel, BorderLayout.SOUTH);
 
@@ -175,6 +190,8 @@ public class CartoonGUI extends JFrame {
             + "</div></html>"
         );
 
+        scrollToTop();
+
         statusLabel.setText("Wybierz TAK lub NIE");
 
         yesButton.setEnabled(true);
@@ -197,7 +214,9 @@ public class CartoonGUI extends JFrame {
         List<String> recommendations =
             controller.getRecommendations();
 
-        StringBuilder result = new StringBuilder("<html><center>");
+        StringBuilder result = new StringBuilder(
+            "<html><div style='text-align:center; width:480px;'>"
+        );
 
         for (String id : recommendations) {
 
@@ -210,9 +229,19 @@ public class CartoonGUI extends JFrame {
             result.append("Brak rekomendacji.");
         }
 
-        result.append("</center></html>");
+        result.append("</div></html>");
 
         questionLabel.setText(result.toString());
+
+        scrollToTop();
+    }
+
+    private void scrollToTop() {
+
+        // Po zmianie treœci wracamy na pocz¹tek przewijanego obszaru
+        SwingUtilities.invokeLater(() ->
+            questionScrollPane.getVerticalScrollBar().setValue(0)
+        );
     }
 
     public static void main(String[] args) {

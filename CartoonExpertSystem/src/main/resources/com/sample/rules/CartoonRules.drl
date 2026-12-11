@@ -1,7 +1,7 @@
 package com.sample.rules
 
 // =====================================
-// DEKLARACJE TYP”W
+// DEKLARACJE TYPOW
 // =====================================
 
 declare Pytanie
@@ -20,7 +20,7 @@ end
 
 
 // =====================================
-// PYTANIE POCZ•TKOWE
+// PYTANIE POCZATKOWE
 // =====================================
 
 rule "Pytanie poczatkowe"
@@ -37,16 +37,12 @@ end
 
 
 // =====================================
-// PYTANIE O NINTENDO
+// PYTANIE NINTENDO
 // =====================================
 
 rule "Pytanie Nintendo"
 when
-    Odpowiedz(
-        pytanieId == "gra",
-        tak == true
-    )
-
+    Odpowiedz(pytanieId == "gra", tak == true)
     not Odpowiedz(pytanieId == "nintendo")
     not Pytanie(id == "nintendo")
 then
@@ -59,22 +55,610 @@ end
 
 
 // =====================================
-// PYTANIE O ZWIERZ TA
+// PYTANIE O CELEBRYTE
+// =====================================
+
+rule "Pytanie o celebryte"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    not Odpowiedz(pytanieId == "celebryta")
+    not Pytanie(id == "celebryta")
+then
+    Pytanie p = new Pytanie();
+    p.setId("celebryta");
+    p.setTekstId("q_celebrity");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O ZWIERZETA
 // =====================================
 
 rule "Pytanie o zwierzeta"
 when
-    Odpowiedz(
-        pytanieId == "gra",
-        tak == false
-    )
-
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
     not Odpowiedz(pytanieId == "zwierzeta")
     not Pytanie(id == "zwierzeta")
 then
     Pytanie p = new Pytanie();
     p.setId("zwierzeta");
     p.setTekstId("q_animals");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O KOTY
+// =====================================
+
+rule "Pytanie o koty"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    not Odpowiedz(pytanieId == "koty")
+    not Pytanie(id == "koty")
+then
+    Pytanie p = new Pytanie();
+    p.setId("koty");
+    p.setTekstId("q_cats");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O GRYZONIE
+// =====================================
+
+rule "Pytanie o gryzonie"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    not Odpowiedz(pytanieId == "gryzonie")
+    not Pytanie(id == "gryzonie")
+then
+    Pytanie p = new Pytanie();
+    p.setId("gryzonie");
+    p.setTekstId("q_rodents");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O DINOZAURY
+// =====================================
+
+rule "Pytanie o dinozaury"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == false)
+    not Odpowiedz(pytanieId == "dinozaury")
+    not Pytanie(id == "dinozaury")
+then
+    Pytanie p = new Pytanie();
+    p.setId("dinozaury");
+    p.setTekstId("q_dinosaurs");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O KACZKI
+// =====================================
+
+rule "Pytanie o kaczki"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == false)
+    Odpowiedz(pytanieId == "dinozaury", tak == false)
+    not Odpowiedz(pytanieId == "kaczki")
+    not Pytanie(id == "kaczki")
+then
+    Pytanie p = new Pytanie();
+    p.setId("kaczki");
+    p.setTekstId("q_ducks");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O MISIE
+// =====================================
+
+rule "Pytanie o misie"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == false)
+    Odpowiedz(pytanieId == "dinozaury", tak == false)
+    Odpowiedz(pytanieId == "kaczki", tak == false)
+    not Odpowiedz(pytanieId == "misie")
+    not Pytanie(id == "misie")
+then
+    Pytanie p = new Pytanie();
+    p.setId("misie");
+    p.setTekstId("q_bears");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O MALPY
+// =====================================
+
+rule "Pytanie o malpy"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == false)
+    Odpowiedz(pytanieId == "dinozaury", tak == false)
+    Odpowiedz(pytanieId == "kaczki", tak == false)
+    Odpowiedz(pytanieId == "misie", tak == false)
+    not Odpowiedz(pytanieId == "malpy")
+    not Pytanie(id == "malpy")
+then
+    Pytanie p = new Pytanie();
+    p.setId("malpy");
+    p.setTekstId("q_monkeys");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O KROWY
+// =====================================
+
+rule "Pytanie o krowy"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == false)
+    Odpowiedz(pytanieId == "dinozaury", tak == false)
+    Odpowiedz(pytanieId == "kaczki", tak == false)
+    Odpowiedz(pytanieId == "misie", tak == false)
+    Odpowiedz(pytanieId == "malpy", tak == false)
+    not Odpowiedz(pytanieId == "krowy")
+    not Pytanie(id == "krowy")
+then
+    Pytanie p = new Pytanie();
+    p.setId("krowy");
+    p.setTekstId("q_cows");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O ABOMINACJE
+// =====================================
+
+rule "Pytanie o abominacje"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == false)
+    Odpowiedz(pytanieId == "dinozaury", tak == false)
+    Odpowiedz(pytanieId == "kaczki", tak == false)
+    Odpowiedz(pytanieId == "misie", tak == false)
+    Odpowiedz(pytanieId == "malpy", tak == false)
+    Odpowiedz(pytanieId == "krowy", tak == false)
+    not Odpowiedz(pytanieId == "abominacje")
+    not Pytanie(id == "abominacje")
+then
+    Pytanie p = new Pytanie();
+    p.setId("abominacje");
+    p.setTekstId("q_abominations");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O ROBOTY
+// =====================================
+
+rule "Pytanie o roboty"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    not Odpowiedz(pytanieId == "roboty")
+    not Pytanie(id == "roboty")
+then
+    Pytanie p = new Pytanie();
+    p.setId("roboty");
+    p.setTekstId("q_robots");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O FILM
+// =====================================
+
+rule "Pytanie o film"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    not Odpowiedz(pytanieId == "film")
+    not Pytanie(id == "film")
+then
+    Pytanie p = new Pytanie();
+    p.setId("film");
+    p.setTekstId("q_movie");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O FILM R
+// =====================================
+
+rule "Pytanie o film R"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == true)
+    not Odpowiedz(pytanieId == "film_r")
+    not Pytanie(id == "film_r")
+then
+    Pytanie p = new Pytanie();
+    p.setId("film_r");
+    p.setTekstId("q_rated_r");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O POSTAPOKALIPSE
+// =====================================
+
+rule "Pytanie o postapokalipse"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    not Odpowiedz(pytanieId == "postapo")
+    not Pytanie(id == "postapo")
+then
+    Pytanie p = new Pytanie();
+    p.setId("postapo");
+    p.setTekstId("q_postapo");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O MIECZE I MAGIE
+// =====================================
+
+rule "Pytanie o miecze i magie"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    not Odpowiedz(pytanieId == "miecze")
+    not Pytanie(id == "miecze")
+then
+    Pytanie p = new Pytanie();
+    p.setId("miecze");
+    p.setTekstId("q_swords");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O WOJSKO I POLICJE
+// =====================================
+
+rule "Pytanie o wojsko i policje"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    not Odpowiedz(pytanieId == "wojsko")
+    not Pytanie(id == "wojsko")
+then
+    Pytanie p = new Pytanie();
+    p.setId("wojsko");
+    p.setTekstId("q_military");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O KOSMOS
+// =====================================
+
+rule "Pytanie o kosmos"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    not Odpowiedz(pytanieId == "kosmos")
+    not Pytanie(id == "kosmos")
+then
+    Pytanie p = new Pytanie();
+    p.setId("kosmos");
+    p.setTekstId("q_space");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O KOWBOJOW
+// =====================================
+
+rule "Pytanie o kowbojow"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == false)
+    not Odpowiedz(pytanieId == "kowboje")
+    not Pytanie(id == "kowboje")
+then
+    Pytanie p = new Pytanie();
+    p.setId("kowboje");
+    p.setTekstId("q_cowboys");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O ZROZUMIALOSC
+// =====================================
+
+rule "Pytanie o zrozumialosc"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == false)
+    Odpowiedz(pytanieId == "kowboje", tak == false)
+    not Odpowiedz(pytanieId == "rozumiesz")
+    not Pytanie(id == "rozumiesz")
+then
+    Pytanie p = new Pytanie();
+    p.setId("rozumiesz");
+    p.setTekstId("q_understand");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O DZIECIAKI
+// =====================================
+
+rule "Pytanie o dzieciaki"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == false)
+    Odpowiedz(pytanieId == "kowboje", tak == false)
+    Odpowiedz(pytanieId == "rozumiesz", tak == true)
+    not Odpowiedz(pytanieId == "dzieciaki")
+    not Pytanie(id == "dzieciaki")
+then
+    Pytanie p = new Pytanie();
+    p.setId("dzieciaki");
+    p.setTekstId("q_kids");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O EDUKACJE
+// =====================================
+
+rule "Pytanie o edukacje"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == false)
+    Odpowiedz(pytanieId == "kowboje", tak == false)
+    Odpowiedz(pytanieId == "rozumiesz", tak == true)
+    Odpowiedz(pytanieId == "dzieciaki", tak == true)
+    not Odpowiedz(pytanieId == "edukacja")
+    not Pytanie(id == "edukacja")
+then
+    Pytanie p = new Pytanie();
+    p.setId("edukacja");
+    p.setTekstId("q_educational");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O KOMPUTERY
+// =====================================
+
+rule "Pytanie o komputery"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == false)
+    Odpowiedz(pytanieId == "kowboje", tak == false)
+    Odpowiedz(pytanieId == "rozumiesz", tak == true)
+    Odpowiedz(pytanieId == "dzieciaki", tak == false)
+    not Odpowiedz(pytanieId == "komputery")
+    not Pytanie(id == "komputery")
+then
+    Pytanie p = new Pytanie();
+    p.setId("komputery");
+    p.setTekstId("q_computers");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O ABSURD
+// =====================================
+
+rule "Pytanie o absurd"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == false)
+    Odpowiedz(pytanieId == "kowboje", tak == false)
+    Odpowiedz(pytanieId == "rozumiesz", tak == true)
+    Odpowiedz(pytanieId == "dzieciaki", tak == false)
+    Odpowiedz(pytanieId == "komputery", tak == false)
+    not Odpowiedz(pytanieId == "absurd")
+    not Pytanie(id == "absurd")
+then
+    Pytanie p = new Pytanie();
+    p.setId("absurd");
+    p.setTekstId("q_outrageous");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O NIEUMARLYCH
+// =====================================
+
+rule "Pytanie o nieumarlych"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == false)
+    Odpowiedz(pytanieId == "kowboje", tak == false)
+    Odpowiedz(pytanieId == "rozumiesz", tak == true)
+    Odpowiedz(pytanieId == "dzieciaki", tak == false)
+    Odpowiedz(pytanieId == "komputery", tak == false)
+    Odpowiedz(pytanieId == "absurd", tak == false)
+    not Odpowiedz(pytanieId == "nieumarli")
+    not Pytanie(id == "nieumarli")
+then
+    Pytanie p = new Pytanie();
+    p.setId("nieumarli");
+    p.setTekstId("q_undead");
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O ODJAZD
+// =====================================
+
+rule "Pytanie o odjazd"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == false)
+    Odpowiedz(pytanieId == "kowboje", tak == false)
+    Odpowiedz(pytanieId == "rozumiesz", tak == false)
+    not Odpowiedz(pytanieId == "odjazd")
+    not Pytanie(id == "odjazd")
+then
+    Pytanie p = new Pytanie();
+    p.setId("odjazd");
+    p.setTekstId("q_awesome_way");
 
     insert(p);
 end
@@ -95,14 +679,13 @@ end
 
 
 // =====================================
-// REKOMENDACJE - GA£•è NINTENDO
+// REKOMENDACJE - NINTENDO = TAK
 // =====================================
 
-rule "Rekomendacja Super Mario"
+rule "Rekomendacja Super Mario Bros. Super Show!"
 when
     Odpowiedz(pytanieId == "gra", tak == true)
     Odpowiedz(pytanieId == "nintendo", tak == true)
-
     not Rekomendacja(kreskowkaId == "super_mario")
 then
     Rekomendacja r = new Rekomendacja();
@@ -112,11 +695,79 @@ then
 end
 
 
-rule "Rekomendacja Sonic"
+rule "Rekomendacja Captain N: The Game Master"
+when
+    Odpowiedz(pytanieId == "gra", tak == true)
+    Odpowiedz(pytanieId == "nintendo", tak == true)
+    not Rekomendacja(kreskowkaId == "captain_n")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("captain_n");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja The Adventures of Super Mario Bros. 3"
+when
+    Odpowiedz(pytanieId == "gra", tak == true)
+    Odpowiedz(pytanieId == "nintendo", tak == true)
+    not Rekomendacja(kreskowkaId == "super_mario_3")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("super_mario_3");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Super Mario World"
+when
+    Odpowiedz(pytanieId == "gra", tak == true)
+    Odpowiedz(pytanieId == "nintendo", tak == true)
+    not Rekomendacja(kreskowkaId == "super_mario_world")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("super_mario_world");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja The Legend of Zelda"
+when
+    Odpowiedz(pytanieId == "gra", tak == true)
+    Odpowiedz(pytanieId == "nintendo", tak == true)
+    not Rekomendacja(kreskowkaId == "zelda")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("zelda");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Pokemon"
+when
+    Odpowiedz(pytanieId == "gra", tak == true)
+    Odpowiedz(pytanieId == "nintendo", tak == true)
+    not Rekomendacja(kreskowkaId == "pokemon")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("pokemon");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - NINTENDO = NIE
+// =====================================
+
+rule "Rekomendacja Adventures of Sonic the Hedgehog"
 when
     Odpowiedz(pytanieId == "gra", tak == true)
     Odpowiedz(pytanieId == "nintendo", tak == false)
-
     not Rekomendacja(kreskowkaId == "sonic")
 then
     Rekomendacja r = new Rekomendacja();
@@ -126,15 +777,126 @@ then
 end
 
 
+rule "Rekomendacja Mega Man"
+when
+    Odpowiedz(pytanieId == "gra", tak == true)
+    Odpowiedz(pytanieId == "nintendo", tak == false)
+    not Rekomendacja(kreskowkaId == "mega_man")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("mega_man");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Mortal Kombat: Defenders of the Realm"
+when
+    Odpowiedz(pytanieId == "gra", tak == true)
+    Odpowiedz(pytanieId == "nintendo", tak == false)
+    not Rekomendacja(kreskowkaId == "mortal_kombat")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("mortal_kombat");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Double Dragon"
+when
+    Odpowiedz(pytanieId == "gra", tak == true)
+    Odpowiedz(pytanieId == "nintendo", tak == false)
+    not Rekomendacja(kreskowkaId == "double_dragon")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("double_dragon");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Wing Commander Academy"
+when
+    Odpowiedz(pytanieId == "gra", tak == true)
+    Odpowiedz(pytanieId == "nintendo", tak == false)
+    not Rekomendacja(kreskowkaId == "wing_commander")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("wing_commander");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Street Fighter"
+when
+    Odpowiedz(pytanieId == "gra", tak == true)
+    Odpowiedz(pytanieId == "nintendo", tak == false)
+    not Rekomendacja(kreskowkaId == "street_fighter")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("street_fighter");
+
+    insert(r);
+end
+
+
 // =====================================
-// REKOMENDACJE - GA£•è ZWIERZ TA
+// REKOMENDACJE - CELEBRYTE = TAK
 // =====================================
 
-rule "Rekomendacja Swat Kats"
+rule "Rekomendacja Chuck Norris: Karate Kommandos"
 when
     Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "celebryta", tak == true)
+    not Rekomendacja(kreskowkaId == "chuck_norris")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("chuck_norris");
 
+    insert(r);
+end
+
+
+rule "Rekomendacja Mister T"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == true)
+    not Rekomendacja(kreskowkaId == "mister_t")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("mister_t");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - KOTY = TAK
+// =====================================
+
+rule "Rekomendacja ThunderCats"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == true)
+    not Rekomendacja(kreskowkaId == "thundercats")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("thundercats");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja SWAT Kats"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == true)
     not Rekomendacja(kreskowkaId == "swat_kats")
 then
     Rekomendacja r = new Rekomendacja();
@@ -144,15 +906,1608 @@ then
 end
 
 
+// =====================================
+// REKOMENDACJE - GRYZONIE = TAK
+// =====================================
+
+rule "Rekomendacja Biker Mice from Mars"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == true)
+    not Rekomendacja(kreskowkaId == "biker_mice")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("biker_mice");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Danger Mouse"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == true)
+    not Rekomendacja(kreskowkaId == "danger_mouse")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("danger_mouse");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Chip 'N Dale Rescue Rangers"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == true)
+    not Rekomendacja(kreskowkaId == "chip_n_dale")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("chip_n_dale");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - DINOZAURY = TAK
+// =====================================
+
+rule "Rekomendacja Cadillacs and Dinosaurs - dinozaury tak"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == false)
+    Odpowiedz(pytanieId == "dinozaury", tak == true)
+    not Rekomendacja(kreskowkaId == "cadillacs")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("cadillacs");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Extreme Dinosaurs"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == false)
+    Odpowiedz(pytanieId == "dinozaury", tak == true)
+    not Rekomendacja(kreskowkaId == "extreme_dinosaurs")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("extreme_dinosaurs");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Dinosaucers"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == false)
+    Odpowiedz(pytanieId == "dinozaury", tak == true)
+    not Rekomendacja(kreskowkaId == "dinosaucers")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("dinosaucers");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Dino-Riders"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == false)
+    Odpowiedz(pytanieId == "dinozaury", tak == true)
+    not Rekomendacja(kreskowkaId == "dino_riders")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("dino_riders");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - KACZKI = TAK
+// =====================================
+
+rule "Rekomendacja Count Duckula"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == false)
+    Odpowiedz(pytanieId == "dinozaury", tak == false)
+    Odpowiedz(pytanieId == "kaczki", tak == true)
+    not Rekomendacja(kreskowkaId == "count_duckula")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("count_duckula");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja DuckTales"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == false)
+    Odpowiedz(pytanieId == "dinozaury", tak == false)
+    Odpowiedz(pytanieId == "kaczki", tak == true)
+    not Rekomendacja(kreskowkaId == "ducktales")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("ducktales");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Darkwing Duck"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == false)
+    Odpowiedz(pytanieId == "dinozaury", tak == false)
+    Odpowiedz(pytanieId == "kaczki", tak == true)
+    not Rekomendacja(kreskowkaId == "darkwing_duck")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("darkwing_duck");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - MISIE = TAK
+// =====================================
+
+rule "Rekomendacja TaleSpin"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == false)
+    Odpowiedz(pytanieId == "dinozaury", tak == false)
+    Odpowiedz(pytanieId == "kaczki", tak == false)
+    Odpowiedz(pytanieId == "misie", tak == true)
+    not Rekomendacja(kreskowkaId == "talespin")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("talespin");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Disney's Adventures of the Gummi Bears"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == false)
+    Odpowiedz(pytanieId == "dinozaury", tak == false)
+    Odpowiedz(pytanieId == "kaczki", tak == false)
+    Odpowiedz(pytanieId == "misie", tak == true)
+    not Rekomendacja(kreskowkaId == "gummi_bears")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("gummi_bears");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja The Care Bears"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == false)
+    Odpowiedz(pytanieId == "dinozaury", tak == false)
+    Odpowiedz(pytanieId == "kaczki", tak == false)
+    Odpowiedz(pytanieId == "misie", tak == true)
+    not Rekomendacja(kreskowkaId == "care_bears")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("care_bears");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - MALPY = TAK
+// =====================================
+
+rule "Rekomendacja Captain Simian and the Space Monkeys - malpy tak"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == false)
+    Odpowiedz(pytanieId == "dinozaury", tak == false)
+    Odpowiedz(pytanieId == "kaczki", tak == false)
+    Odpowiedz(pytanieId == "misie", tak == false)
+    Odpowiedz(pytanieId == "malpy", tak == true)
+    not Rekomendacja(kreskowkaId == "space_monkeys")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("space_monkeys");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - KROWY = TAK
+// =====================================
+
+rule "Rekomendacja Wild West Cowboys of Moo Mesa - krowy tak"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == false)
+    Odpowiedz(pytanieId == "dinozaury", tak == false)
+    Odpowiedz(pytanieId == "kaczki", tak == false)
+    Odpowiedz(pytanieId == "misie", tak == false)
+    Odpowiedz(pytanieId == "malpy", tak == false)
+    Odpowiedz(pytanieId == "krowy", tak == true)
+    not Rekomendacja(kreskowkaId == "moo_mesa")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("moo_mesa");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - ABOMINACJE = TAK
+// =====================================
+
+rule "Rekomendacja Smurfs"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == false)
+    Odpowiedz(pytanieId == "dinozaury", tak == false)
+    Odpowiedz(pytanieId == "kaczki", tak == false)
+    Odpowiedz(pytanieId == "misie", tak == false)
+    Odpowiedz(pytanieId == "malpy", tak == false)
+    Odpowiedz(pytanieId == "krowy", tak == false)
+    Odpowiedz(pytanieId == "abominacje", tak == true)
+    not Rekomendacja(kreskowkaId == "smurfs")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("smurfs");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Snorks"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == false)
+    Odpowiedz(pytanieId == "dinozaury", tak == false)
+    Odpowiedz(pytanieId == "kaczki", tak == false)
+    Odpowiedz(pytanieId == "misie", tak == false)
+    Odpowiedz(pytanieId == "malpy", tak == false)
+    Odpowiedz(pytanieId == "krowy", tak == false)
+    Odpowiedz(pytanieId == "abominacje", tak == true)
+    not Rekomendacja(kreskowkaId == "snorks")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("snorks");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - ABOMINACJE = NIE
+// =====================================
+
+rule "Rekomendacja Teenage Mutant Ninja Turtles"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == false)
+    Odpowiedz(pytanieId == "dinozaury", tak == false)
+    Odpowiedz(pytanieId == "kaczki", tak == false)
+    Odpowiedz(pytanieId == "misie", tak == false)
+    Odpowiedz(pytanieId == "malpy", tak == false)
+    Odpowiedz(pytanieId == "krowy", tak == false)
+    Odpowiedz(pytanieId == "abominacje", tak == false)
+    not Rekomendacja(kreskowkaId == "tmnt")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("tmnt");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Street Sharks"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == false)
+    Odpowiedz(pytanieId == "dinozaury", tak == false)
+    Odpowiedz(pytanieId == "kaczki", tak == false)
+    Odpowiedz(pytanieId == "misie", tak == false)
+    Odpowiedz(pytanieId == "malpy", tak == false)
+    Odpowiedz(pytanieId == "krowy", tak == false)
+    Odpowiedz(pytanieId == "abominacje", tak == false)
+    not Rekomendacja(kreskowkaId == "street_sharks")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("street_sharks");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Gargoyles"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", tak == false)
+    Odpowiedz(pytanieId == "dinozaury", tak == false)
+    Odpowiedz(pytanieId == "kaczki", tak == false)
+    Odpowiedz(pytanieId == "misie", tak == false)
+    Odpowiedz(pytanieId == "malpy", tak == false)
+    Odpowiedz(pytanieId == "krowy", tak == false)
+    Odpowiedz(pytanieId == "abominacje", tak == false)
+    not Rekomendacja(kreskowkaId == "gargoyles")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("gargoyles");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - ROBOTY = TAK
+// =====================================
+
 rule "Rekomendacja Robotech"
 when
     Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
     Odpowiedz(pytanieId == "zwierzeta", tak == false)
-
+    Odpowiedz(pytanieId == "roboty", tak == true)
     not Rekomendacja(kreskowkaId == "robotech")
 then
     Rekomendacja r = new Rekomendacja();
     r.setKreskowkaId("robotech");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Voltron"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == true)
+    not Rekomendacja(kreskowkaId == "voltron")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("voltron");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Transformers"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == true)
+    not Rekomendacja(kreskowkaId == "transformers")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("transformers");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Challenge of the GoBots"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == true)
+    not Rekomendacja(kreskowkaId == "gobots")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("gobots");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - FILM R = TAK
+// =====================================
+
+rule "Rekomendacja Rambo and the Force of Freedom - film_r tak"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == true)
+    Odpowiedz(pytanieId == "film_r", tak == true)
+    not Rekomendacja(kreskowkaId == "rambo")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("rambo");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Robocop: The Animated Series - film_r tak"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == true)
+    Odpowiedz(pytanieId == "film_r", tak == true)
+    not Rekomendacja(kreskowkaId == "robocop")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("robocop");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Highlander: The Animated Series - film_r tak"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == true)
+    Odpowiedz(pytanieId == "film_r", tak == true)
+    not Rekomendacja(kreskowkaId == "highlander")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("highlander");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - FILM R = NIE
+// =====================================
+
+rule "Rekomendacja Star Wars: Ewoks"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == true)
+    Odpowiedz(pytanieId == "film_r", tak == false)
+    not Rekomendacja(kreskowkaId == "ewoks")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("ewoks");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Star Wars: Droids"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == true)
+    Odpowiedz(pytanieId == "film_r", tak == false)
+    not Rekomendacja(kreskowkaId == "droids")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("droids");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Extreme Ghostbusters"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == true)
+    Odpowiedz(pytanieId == "film_r", tak == false)
+    not Rekomendacja(kreskowkaId == "extreme_ghostbusters")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("extreme_ghostbusters");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja The Real Ghostbusters"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == true)
+    Odpowiedz(pytanieId == "film_r", tak == false)
+    not Rekomendacja(kreskowkaId == "real_ghostbusters")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("real_ghostbusters");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja James Bond Jr."
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == true)
+    Odpowiedz(pytanieId == "film_r", tak == false)
+    not Rekomendacja(kreskowkaId == "james_bond_jr")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("james_bond_jr");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - POSTAPOKALIPSE = TAK
+// =====================================
+
+rule "Rekomendacja Spiral Zone - postapo tak"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == true)
+    not Rekomendacja(kreskowkaId == "spiral_zone")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("spiral_zone");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Highlander: The Animated Series - postapo tak"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == true)
+    not Rekomendacja(kreskowkaId == "highlander")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("highlander");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Cadillacs and Dinosaurs - postapo tak"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == true)
+    not Rekomendacja(kreskowkaId == "cadillacs")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("cadillacs");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - MIECZE I MAGIE = TAK
+// =====================================
+
+rule "Rekomendacja Thundarr the Barbarian"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == true)
+    not Rekomendacja(kreskowkaId == "thundarr")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("thundarr");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja The Pirates of Dark Water"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == true)
+    not Rekomendacja(kreskowkaId == "dark_water")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("dark_water");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Visionaries"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == true)
+    not Rekomendacja(kreskowkaId == "visionaries")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("visionaries");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja King Arthur and the Knights of Justice"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == true)
+    not Rekomendacja(kreskowkaId == "king_arthur")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("king_arthur");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Conan the Adventurer"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == true)
+    not Rekomendacja(kreskowkaId == "conan")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("conan");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja He-Man and the Masters of the Universe"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == true)
+    not Rekomendacja(kreskowkaId == "he_man")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("he_man");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja She-Ra, Princess of Power"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == true)
+    not Rekomendacja(kreskowkaId == "she_ra")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("she_ra");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Dungeons & Dragons"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == true)
+    not Rekomendacja(kreskowkaId == "dungeons_dragons")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("dungeons_dragons");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - WOJSKO I POLICJE = TAK
+// =====================================
+
+rule "Rekomendacja C.O.P.S."
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == true)
+    not Rekomendacja(kreskowkaId == "cops")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("cops");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja G.I. Joe"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == true)
+    not Rekomendacja(kreskowkaId == "gi_joe")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("gi_joe");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja M.A.S.K."
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == true)
+    not Rekomendacja(kreskowkaId == "mask")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("mask");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Rambo and the Force of Freedom - wojsko tak"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == true)
+    not Rekomendacja(kreskowkaId == "rambo")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("rambo");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Robocop: The Animated Series - wojsko tak"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == true)
+    not Rekomendacja(kreskowkaId == "robocop")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("robocop");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Spiral Zone - wojsko tak"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == true)
+    not Rekomendacja(kreskowkaId == "spiral_zone")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("spiral_zone");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Exosquad - wojsko tak"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == true)
+    not Rekomendacja(kreskowkaId == "exosquad")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("exosquad");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja SilverHawks - wojsko tak"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == true)
+    not Rekomendacja(kreskowkaId == "silverhawks")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("silverhawks");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Centurions"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == true)
+    not Rekomendacja(kreskowkaId == "centurions")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("centurions");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Sky Commanders"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == true)
+    not Rekomendacja(kreskowkaId == "sky_commanders")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("sky_commanders");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Sam & Max: Freelance Police"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == true)
+    not Rekomendacja(kreskowkaId == "sam_max")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("sam_max");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Inspector Gadget"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == true)
+    not Rekomendacja(kreskowkaId == "inspector_gadget")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("inspector_gadget");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja BraveStarr - wojsko tak"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == true)
+    not Rekomendacja(kreskowkaId == "bravestarr")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("bravestarr");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja The Adventures of the Galaxy Rangers - wojsko tak"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == true)
+    not Rekomendacja(kreskowkaId == "galaxy_rangers")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("galaxy_rangers");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - KOSMOS = TAK
+// =====================================
+
+rule "Rekomendacja Jayce and the Wheeled Warriors"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == true)
+    not Rekomendacja(kreskowkaId == "jayce")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("jayce");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Exosquad - kosmos tak"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == true)
+    not Rekomendacja(kreskowkaId == "exosquad")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("exosquad");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja SilverHawks - kosmos tak"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == true)
+    not Rekomendacja(kreskowkaId == "silverhawks")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("silverhawks");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Captain Simian and the Space Monkeys - kosmos tak"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == true)
+    not Rekomendacja(kreskowkaId == "space_monkeys")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("space_monkeys");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja The Adventures of the Galaxy Rangers - kosmos tak"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == true)
+    not Rekomendacja(kreskowkaId == "galaxy_rangers")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("galaxy_rangers");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja BraveStarr - kosmos tak"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == true)
+    not Rekomendacja(kreskowkaId == "bravestarr")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("bravestarr");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - KOWBOJOW = TAK
+// =====================================
+
+rule "Rekomendacja Wild West Cowboys of Moo Mesa - kowboje tak"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == false)
+    Odpowiedz(pytanieId == "kowboje", tak == true)
+    not Rekomendacja(kreskowkaId == "moo_mesa")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("moo_mesa");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja The Adventures of the Galaxy Rangers - kowboje tak"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == false)
+    Odpowiedz(pytanieId == "kowboje", tak == true)
+    not Rekomendacja(kreskowkaId == "galaxy_rangers")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("galaxy_rangers");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja BraveStarr - kowboje tak"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == false)
+    Odpowiedz(pytanieId == "kowboje", tak == true)
+    not Rekomendacja(kreskowkaId == "bravestarr")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("bravestarr");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - EDUKACJE = TAK
+// =====================================
+
+rule "Rekomendacja The Magic School Bus"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == false)
+    Odpowiedz(pytanieId == "kowboje", tak == false)
+    Odpowiedz(pytanieId == "rozumiesz", tak == true)
+    Odpowiedz(pytanieId == "dzieciaki", tak == true)
+    Odpowiedz(pytanieId == "edukacja", tak == true)
+    not Rekomendacja(kreskowkaId == "magic_school_bus")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("magic_school_bus");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Captain Planet and the Planeteers"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == false)
+    Odpowiedz(pytanieId == "kowboje", tak == false)
+    Odpowiedz(pytanieId == "rozumiesz", tak == true)
+    Odpowiedz(pytanieId == "dzieciaki", tak == true)
+    Odpowiedz(pytanieId == "edukacja", tak == true)
+    not Rekomendacja(kreskowkaId == "captain_planet")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("captain_planet");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - EDUKACJE = NIE
+// =====================================
+
+rule "Rekomendacja Bionic Six"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == false)
+    Odpowiedz(pytanieId == "kowboje", tak == false)
+    Odpowiedz(pytanieId == "rozumiesz", tak == true)
+    Odpowiedz(pytanieId == "dzieciaki", tak == true)
+    Odpowiedz(pytanieId == "edukacja", tak == false)
+    not Rekomendacja(kreskowkaId == "bionic_six")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("bionic_six");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Mighty Max"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == false)
+    Odpowiedz(pytanieId == "kowboje", tak == false)
+    Odpowiedz(pytanieId == "rozumiesz", tak == true)
+    Odpowiedz(pytanieId == "dzieciaki", tak == true)
+    Odpowiedz(pytanieId == "edukacja", tak == false)
+    not Rekomendacja(kreskowkaId == "mighty_max")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("mighty_max");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja The Real Adventures of Jonny Quest"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == false)
+    Odpowiedz(pytanieId == "kowboje", tak == false)
+    Odpowiedz(pytanieId == "rozumiesz", tak == true)
+    Odpowiedz(pytanieId == "dzieciaki", tak == true)
+    Odpowiedz(pytanieId == "edukacja", tak == false)
+    not Rekomendacja(kreskowkaId == "jonny_quest")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("jonny_quest");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - KOMPUTERY = TAK
+// =====================================
+
+rule "Rekomendacja ReBoot"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == false)
+    Odpowiedz(pytanieId == "kowboje", tak == false)
+    Odpowiedz(pytanieId == "rozumiesz", tak == true)
+    Odpowiedz(pytanieId == "dzieciaki", tak == false)
+    Odpowiedz(pytanieId == "komputery", tak == true)
+    not Rekomendacja(kreskowkaId == "reboot")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("reboot");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - ABSURD = TAK
+// =====================================
+
+rule "Rekomendacja Jem"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == false)
+    Odpowiedz(pytanieId == "kowboje", tak == false)
+    Odpowiedz(pytanieId == "rozumiesz", tak == true)
+    Odpowiedz(pytanieId == "dzieciaki", tak == false)
+    Odpowiedz(pytanieId == "komputery", tak == false)
+    Odpowiedz(pytanieId == "absurd", tak == true)
+    not Rekomendacja(kreskowkaId == "jem")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("jem");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - NIEUMARLYCH = TAK
+// =====================================
+
+rule "Rekomendacja Mummies Alive"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == false)
+    Odpowiedz(pytanieId == "kowboje", tak == false)
+    Odpowiedz(pytanieId == "rozumiesz", tak == true)
+    Odpowiedz(pytanieId == "dzieciaki", tak == false)
+    Odpowiedz(pytanieId == "komputery", tak == false)
+    Odpowiedz(pytanieId == "absurd", tak == false)
+    Odpowiedz(pytanieId == "nieumarli", tak == true)
+    not Rekomendacja(kreskowkaId == "mummies_alive")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("mummies_alive");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja Skeleton Warriors"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == false)
+    Odpowiedz(pytanieId == "kowboje", tak == false)
+    Odpowiedz(pytanieId == "rozumiesz", tak == true)
+    Odpowiedz(pytanieId == "dzieciaki", tak == false)
+    Odpowiedz(pytanieId == "komputery", tak == false)
+    Odpowiedz(pytanieId == "absurd", tak == false)
+    Odpowiedz(pytanieId == "nieumarli", tak == true)
+    not Rekomendacja(kreskowkaId == "skeleton_warriors")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("skeleton_warriors");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - NIEUMARLYCH = NIE
+// =====================================
+
+rule "Rekomendacja The World of David the Gnome"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == false)
+    Odpowiedz(pytanieId == "kowboje", tak == false)
+    Odpowiedz(pytanieId == "rozumiesz", tak == true)
+    Odpowiedz(pytanieId == "dzieciaki", tak == false)
+    Odpowiedz(pytanieId == "komputery", tak == false)
+    Odpowiedz(pytanieId == "absurd", tak == false)
+    Odpowiedz(pytanieId == "nieumarli", tak == false)
+    not Rekomendacja(kreskowkaId == "david_gnome")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("david_gnome");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - ODJAZD = TAK
+// =====================================
+
+rule "Rekomendacja Inhumanoids"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == false)
+    Odpowiedz(pytanieId == "kowboje", tak == false)
+    Odpowiedz(pytanieId == "rozumiesz", tak == false)
+    Odpowiedz(pytanieId == "odjazd", tak == true)
+    not Rekomendacja(kreskowkaId == "inhumanoids")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("inhumanoids");
+
+    insert(r);
+end
+
+
+// =====================================
+// REKOMENDACJE - ODJAZD = NIE
+// =====================================
+
+rule "Rekomendacja Aeon Flux"
+when
+    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "zwierzeta", tak == false)
+    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "kosmos", tak == false)
+    Odpowiedz(pytanieId == "kowboje", tak == false)
+    Odpowiedz(pytanieId == "rozumiesz", tak == false)
+    Odpowiedz(pytanieId == "odjazd", tak == false)
+    not Rekomendacja(kreskowkaId == "aeon_flux")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("aeon_flux");
 
     insert(r);
 end

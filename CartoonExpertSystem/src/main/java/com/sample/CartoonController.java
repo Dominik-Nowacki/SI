@@ -1,4 +1,3 @@
-
 package com.sample;
 
 import java.util.ArrayList;
@@ -6,12 +5,48 @@ import java.util.Collection;
 import java.util.List;
 
 import org.kie.api.KieServices;
+import org.kie.api.definition.type.FactType;
+import org.kie.api.runtime.ClassObjectFilter;
 import org.kie.api.runtime.KieContainer;
 import org.kie.api.runtime.KieSession;
-import org.kie.api.runtime.ClassObjectFilter;
-import org.kie.api.definition.type.FactType;
 
 public class CartoonController {
+
+    /** Pytanie przekazywane do GUI (niezalezne od klas generowanych przez Drools). */
+    public static class Question {
+
+        public static final String SINGLE = "single";
+        public static final String MULTI = "multi";
+
+        private final String id;
+        private final String textId;
+        private final String type;
+        private final List<String> options;
+
+        public Question(String id, String textId, String type,
+                        List<String> options) {
+            this.id = id;
+            this.textId = textId;
+            this.type = type;
+            this.options = options;
+        }
+
+        public String getId() {
+            return id;
+        }
+
+        public String getTextId() {
+            return textId;
+        }
+
+        public List<String> getOptions() {
+            return options;
+        }
+
+        public boolean isMultiple() {
+            return MULTI.equals(type);
+        }
+    }
 
     private KieSession session;
 
@@ -23,8 +58,7 @@ public class CartoonController {
 
         KieServices ks = KieServices.Factory.get();
 
-        KieContainer kc =
-            ks.getKieClasspathContainer();
+        KieContainer kc = ks.getKieClasspathContainer();
 
         session = kc.newKieSession("ksession-rules");
 
@@ -44,45 +78,42 @@ public class CartoonController {
     }
 
 
-    // Pobieranie aktualnego pytania
+    // Pobieranie aktualnego pytania (null, gdy nie ma wiecej pytan)
 
-    public String[] getCurrentQuestion() {
+    @SuppressWarnings("unchecked")
+    public Question getCurrentQuestion() {
 
-    	Collection<?> facts = session.getObjects(
-		    new ClassObjectFilter(typPytania.getFactClass())
-		);
+        Collection<?> facts = session.getObjects(
+            new ClassObjectFilter(typPytania.getFactClass())
+        );
 
         for (Object fact : facts) {
 
-            String id = (String) typPytania.get(
-                fact, "id"
+            String id = (String) typPytania.get(fact, "id");
+            String textId = (String) typPytania.get(fact, "tekstId");
+            String type = (String) typPytania.get(fact, "typ");
+
+            List<String> options = new ArrayList<>(
+                (List<String>) typPytania.get(fact, "opcje")
             );
 
-            String tekstId = (String) typPytania.get(
-                fact, "tekstId"
-            );
-
-            return new String[] {id, tekstId};
+            return new Question(id, textId, type, options);
         }
 
         return null;
     }
 
 
-    // Przekazanie odpowiedzi do Drools
+    // Przekazanie odpowiedzi (jednej lub wielu opcji) do Drools
 
-    public void answer(String questionId, boolean answer)
+    public void answer(String questionId, List<String> selected)
             throws Exception {
 
         Object fact = typOdpowiedzi.newInstance();
 
-        typOdpowiedzi.set(
-            fact, "pytanieId", questionId
-        );
+        typOdpowiedzi.set(fact, "pytanieId", questionId);
 
-        typOdpowiedzi.set(
-            fact, "tak", answer
-        );
+        typOdpowiedzi.set(fact, "wybrane", new ArrayList<>(selected));
 
         session.insert(fact);
 
@@ -97,16 +128,12 @@ public class CartoonController {
         List<String> result = new ArrayList<>();
 
         Collection<?> facts = session.getObjects(
-    	    new ClassObjectFilter(
-    	        typRekomendacji.getFactClass()
-    	    )
-    	);
+            new ClassObjectFilter(typRekomendacji.getFactClass())
+        );
 
         for (Object fact : facts) {
 
-            String id = (String) typRekomendacji.get(
-                fact, "kreskowkaId"
-            );
+            String id = (String) typRekomendacji.get(fact, "kreskowkaId");
 
             result.add(id);
         }
@@ -115,7 +142,7 @@ public class CartoonController {
     }
 
 
-    // Zamkniêcie sesji
+    // Zamkniecie sesji
 
     public void close() {
         session.dispose();

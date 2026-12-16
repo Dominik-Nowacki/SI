@@ -4,14 +4,20 @@ package com.sample.rules
 // DEKLARACJE TYPOW
 // =====================================
 
+// typ: "single" (radio buttony) albo "multi" (checkboxy)
+// opcje: lista identyfikatorow opcji (klucze w questions.properties)
 declare Pytanie
     id : String
     tekstId : String
+    typ : String
+    opcje : java.util.List
 end
 
+// wybrane: lista identyfikatorow wybranych opcji
+// (dla "single" ma dokladnie jeden element, dla "multi" co najmniej jeden)
 declare Odpowiedz
     pytanieId : String
-    tak : Boolean
+    wybrane : java.util.List
 end
 
 declare Rekomendacja
@@ -20,7 +26,7 @@ end
 
 
 // =====================================
-// PYTANIE POCZATKOWE
+// PYTANIE POCZATKOWE (jednokrotny wybor: tak / nie)
 // =====================================
 
 rule "Pytanie poczatkowe"
@@ -31,637 +37,582 @@ then
     Pytanie p = new Pytanie();
     p.setId("gra");
     p.setTekstId("q_game");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE NINTENDO
+// PYTANIE O NINTENDO (jednokrotny wybor: tak / nie)
 // =====================================
 
 rule "Pytanie Nintendo"
 when
-    Odpowiedz(pytanieId == "gra", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "tak")
+
     not Odpowiedz(pytanieId == "nintendo")
     not Pytanie(id == "nintendo")
 then
     Pytanie p = new Pytanie();
     p.setId("nintendo");
     p.setTekstId("q_nintendo");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE O CELEBRYTE
+// PYTANIE O CELEBRYTE (jednokrotny wybor: tak / nie)
 // =====================================
 
 rule "Pytanie o celebryte"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+
     not Odpowiedz(pytanieId == "celebryta")
     not Pytanie(id == "celebryta")
 then
     Pytanie p = new Pytanie();
     p.setId("celebryta");
     p.setTekstId("q_celebrity");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE O ZWIERZETA
+// PYTANIE O ZWIERZETA (jednokrotny wybor: tak / nie)
 // =====================================
 
 rule "Pytanie o zwierzeta"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+
     not Odpowiedz(pytanieId == "zwierzeta")
     not Pytanie(id == "zwierzeta")
 then
     Pytanie p = new Pytanie();
     p.setId("zwierzeta");
     p.setTekstId("q_animals");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE O KOTY
+// PYTANIE O KOTY (jednokrotny wybor: tak / nie)
 // =====================================
 
 rule "Pytanie o koty"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "tak")
+
     not Odpowiedz(pytanieId == "koty")
     not Pytanie(id == "koty")
 then
     Pytanie p = new Pytanie();
     p.setId("koty");
     p.setTekstId("q_cats");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE O GRYZONIE
+// PYTANIE O GRYZONIE (jednokrotny wybor: tak / nie)
 // =====================================
 
 rule "Pytanie o gryzonie"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
+    Odpowiedz(pytanieId == "koty", wybrane contains "nie")
+
     not Odpowiedz(pytanieId == "gryzonie")
     not Pytanie(id == "gryzonie")
 then
     Pytanie p = new Pytanie();
     p.setId("gryzonie");
     p.setTekstId("q_rodents");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE O DINOZAURY
+// PYTANIE O DINOZAURY (jednokrotny wybor: tak / nie)
 // =====================================
 
 rule "Pytanie o dinozaury"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == false)
+    Odpowiedz(pytanieId == "gryzonie", wybrane contains "nie")
+
     not Odpowiedz(pytanieId == "dinozaury")
     not Pytanie(id == "dinozaury")
 then
     Pytanie p = new Pytanie();
     p.setId("dinozaury");
     p.setTekstId("q_dinosaurs");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE O KACZKI
+// PYTANIE O KACZKI (jednokrotny wybor: tak / nie)
 // =====================================
 
 rule "Pytanie o kaczki"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == false)
-    Odpowiedz(pytanieId == "dinozaury", tak == false)
+    Odpowiedz(pytanieId == "dinozaury", wybrane contains "nie")
+
     not Odpowiedz(pytanieId == "kaczki")
     not Pytanie(id == "kaczki")
 then
     Pytanie p = new Pytanie();
     p.setId("kaczki");
     p.setTekstId("q_ducks");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE O MISIE
+// PYTANIE O NIEDZWIEDZIE (jednokrotny wybor: tak / nie)
 // =====================================
 
-rule "Pytanie o misie"
+rule "Pytanie o niedzwiedzie"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == false)
-    Odpowiedz(pytanieId == "dinozaury", tak == false)
-    Odpowiedz(pytanieId == "kaczki", tak == false)
-    not Odpowiedz(pytanieId == "misie")
-    not Pytanie(id == "misie")
+    Odpowiedz(pytanieId == "kaczki", wybrane contains "nie")
+
+    not Odpowiedz(pytanieId == "niedzwiedzie")
+    not Pytanie(id == "niedzwiedzie")
 then
     Pytanie p = new Pytanie();
-    p.setId("misie");
+    p.setId("niedzwiedzie");
     p.setTekstId("q_bears");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE O MALPY
+// PYTANIE O MALPY (jednokrotny wybor: tak / nie)
 // =====================================
 
 rule "Pytanie o malpy"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == false)
-    Odpowiedz(pytanieId == "dinozaury", tak == false)
-    Odpowiedz(pytanieId == "kaczki", tak == false)
-    Odpowiedz(pytanieId == "misie", tak == false)
+    Odpowiedz(pytanieId == "niedzwiedzie", wybrane contains "nie")
+
     not Odpowiedz(pytanieId == "malpy")
     not Pytanie(id == "malpy")
 then
     Pytanie p = new Pytanie();
     p.setId("malpy");
     p.setTekstId("q_monkeys");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE O KROWY
+// PYTANIE O KROWY (jednokrotny wybor: tak / nie)
 // =====================================
 
 rule "Pytanie o krowy"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == false)
-    Odpowiedz(pytanieId == "dinozaury", tak == false)
-    Odpowiedz(pytanieId == "kaczki", tak == false)
-    Odpowiedz(pytanieId == "misie", tak == false)
-    Odpowiedz(pytanieId == "malpy", tak == false)
+    Odpowiedz(pytanieId == "malpy", wybrane contains "nie")
+
     not Odpowiedz(pytanieId == "krowy")
     not Pytanie(id == "krowy")
 then
     Pytanie p = new Pytanie();
     p.setId("krowy");
     p.setTekstId("q_cows");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE O ABOMINACJE
+// PYTANIE O BEZBOZNE ABOMINACJE (jednokrotny wybor: tak / nie)
 // =====================================
 
-rule "Pytanie o abominacje"
+rule "Pytanie o bezbozne abominacje"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == false)
-    Odpowiedz(pytanieId == "dinozaury", tak == false)
-    Odpowiedz(pytanieId == "kaczki", tak == false)
-    Odpowiedz(pytanieId == "misie", tak == false)
-    Odpowiedz(pytanieId == "malpy", tak == false)
-    Odpowiedz(pytanieId == "krowy", tak == false)
+    Odpowiedz(pytanieId == "krowy", wybrane contains "nie")
+
     not Odpowiedz(pytanieId == "abominacje")
     not Pytanie(id == "abominacje")
 then
     Pytanie p = new Pytanie();
     p.setId("abominacje");
-    p.setTekstId("q_abominations");
+    p.setTekstId("q_godless_abominations");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE O ROBOTY
+// PYTANIE O WIELKIE ROBOTY (jednokrotny wybor: tak / nie)
 // =====================================
 
-rule "Pytanie o roboty"
+rule "Pytanie o wielkie roboty"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    not Odpowiedz(pytanieId == "roboty")
-    not Pytanie(id == "roboty")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+
+    not Odpowiedz(pytanieId == "wielkie_roboty")
+    not Pytanie(id == "wielkie_roboty")
 then
     Pytanie p = new Pytanie();
-    p.setId("roboty");
-    p.setTekstId("q_robots");
+    p.setId("wielkie_roboty");
+    p.setTekstId("q_giant_robots");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE O FILM
+// PYTANIE O FILM (jednokrotny wybor: tak / nie)
 // =====================================
 
 rule "Pytanie o film"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+
     not Odpowiedz(pytanieId == "film")
     not Pytanie(id == "film")
 then
     Pytanie p = new Pytanie();
     p.setId("film");
     p.setTekstId("q_movie");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE O FILM R
+// PYTANIE O FILM DLA DOROSLYCH (R) (jednokrotny wybor: tak / nie)
 // =====================================
 
-rule "Pytanie o film R"
+rule "Pytanie o film dla doroslych (r)"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == true)
+    Odpowiedz(pytanieId == "film", wybrane contains "tak")
+
     not Odpowiedz(pytanieId == "film_r")
     not Pytanie(id == "film_r")
 then
     Pytanie p = new Pytanie();
     p.setId("film_r");
-    p.setTekstId("q_rated_r");
+    p.setTekstId("q_rated_movie");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE O POSTAPOKALIPSE
+// PYTANIE O SWIAT POSTAPOKALIPTYCZNY (jednokrotny wybor: tak / nie)
 // =====================================
 
-rule "Pytanie o postapokalipse"
+rule "Pytanie o swiat postapokaliptyczny"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+
     not Odpowiedz(pytanieId == "postapo")
     not Pytanie(id == "postapo")
 then
     Pytanie p = new Pytanie();
     p.setId("postapo");
-    p.setTekstId("q_postapo");
+    p.setTekstId("q_post_apocalyptic");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE O MIECZE I MAGIE
+// PYTANIE O MIECZE I MAGIE (jednokrotny wybor: tak / nie)
 // =====================================
 
 rule "Pytanie o miecze i magie"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+
     not Odpowiedz(pytanieId == "miecze")
     not Pytanie(id == "miecze")
 then
     Pytanie p = new Pytanie();
     p.setId("miecze");
-    p.setTekstId("q_swords");
+    p.setTekstId("q_swords_sorcery");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE O WOJSKO I POLICJE
+// PYTANIE O WOJSKO I EGZEKWOWANIE PRAWA (jednokrotny wybor: tak / nie)
 // =====================================
 
-rule "Pytanie o wojsko i policje"
+rule "Pytanie o wojsko i egzekwowanie prawa"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
+    Odpowiedz(pytanieId == "miecze", wybrane contains "nie")
+
     not Odpowiedz(pytanieId == "wojsko")
     not Pytanie(id == "wojsko")
 then
     Pytanie p = new Pytanie();
     p.setId("wojsko");
-    p.setTekstId("q_military");
+    p.setTekstId("q_military_law");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE O KOSMOS
+// PYTANIE O KOSMOS (jednokrotny wybor: tak / nie)
 // =====================================
 
 rule "Pytanie o kosmos"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
+    Odpowiedz(pytanieId == "wojsko", wybrane contains "nie")
+
     not Odpowiedz(pytanieId == "kosmos")
     not Pytanie(id == "kosmos")
 then
     Pytanie p = new Pytanie();
     p.setId("kosmos");
     p.setTekstId("q_space");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE O KOWBOJOW
+// PYTANIE O KOWBOJOW (jednokrotny wybor: tak / nie)
 // =====================================
 
 rule "Pytanie o kowbojow"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == false)
+    Odpowiedz(pytanieId == "kosmos", wybrane contains "nie")
+
     not Odpowiedz(pytanieId == "kowboje")
     not Pytanie(id == "kowboje")
 then
     Pytanie p = new Pytanie();
     p.setId("kowboje");
     p.setTekstId("q_cowboys");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE O ZROZUMIALOSC
+// PYTANIE O ZROZUMIENIE FABULY (jednokrotny wybor: tak / nie)
 // =====================================
 
-rule "Pytanie o zrozumialosc"
+rule "Pytanie o zrozumienie fabuly"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == false)
-    Odpowiedz(pytanieId == "kowboje", tak == false)
-    not Odpowiedz(pytanieId == "rozumiesz")
-    not Pytanie(id == "rozumiesz")
+    Odpowiedz(pytanieId == "kowboje", wybrane contains "nie")
+
+    not Odpowiedz(pytanieId == "zrozumienie")
+    not Pytanie(id == "zrozumienie")
 then
     Pytanie p = new Pytanie();
-    p.setId("rozumiesz");
+    p.setId("zrozumienie");
     p.setTekstId("q_understand");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE O DZIECIAKI
+// PYTANIE O DZIECIAKI ROBIACE NIEZWYKLE RZECZY (jednokrotny wybor: tak / nie)
 // =====================================
 
-rule "Pytanie o dzieciaki"
+rule "Pytanie o dzieciaki robiace niezwykle rzeczy"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == false)
-    Odpowiedz(pytanieId == "kowboje", tak == false)
-    Odpowiedz(pytanieId == "rozumiesz", tak == true)
+    Odpowiedz(pytanieId == "zrozumienie", wybrane contains "tak")
+
     not Odpowiedz(pytanieId == "dzieciaki")
     not Pytanie(id == "dzieciaki")
 then
     Pytanie p = new Pytanie();
     p.setId("dzieciaki");
-    p.setTekstId("q_kids");
+    p.setTekstId("q_kids_stuff");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE O EDUKACJE
+// PYTANIE O EDUKACYJNY CHARAKTER (jednokrotny wybor: tak / nie)
 // =====================================
 
-rule "Pytanie o edukacje"
+rule "Pytanie o edukacyjny charakter"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == false)
-    Odpowiedz(pytanieId == "kowboje", tak == false)
-    Odpowiedz(pytanieId == "rozumiesz", tak == true)
-    Odpowiedz(pytanieId == "dzieciaki", tak == true)
+    Odpowiedz(pytanieId == "dzieciaki", wybrane contains "tak")
+
     not Odpowiedz(pytanieId == "edukacja")
     not Pytanie(id == "edukacja")
 then
     Pytanie p = new Pytanie();
     p.setId("edukacja");
     p.setTekstId("q_educational");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE O KOMPUTERY
+// PYTANIE O NIESAMOWITY SPOSOB DZIALANIA (jednokrotny wybor: tak / nie)
+// =====================================
+
+rule "Pytanie o niesamowity sposob dzialania"
+when
+    Odpowiedz(pytanieId == "zrozumienie", wybrane contains "nie")
+
+    not Odpowiedz(pytanieId == "niesamowity_sposob")
+    not Pytanie(id == "niesamowity_sposob")
+then
+    Pytanie p = new Pytanie();
+    p.setId("niesamowity_sposob");
+    p.setTekstId("q_awesome_way");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
+
+    insert(p);
+end
+
+
+// =====================================
+// PYTANIE O KOMPUTERY (jednokrotny wybor: tak / nie)
 // =====================================
 
 rule "Pytanie o komputery"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == false)
-    Odpowiedz(pytanieId == "kowboje", tak == false)
-    Odpowiedz(pytanieId == "rozumiesz", tak == true)
-    Odpowiedz(pytanieId == "dzieciaki", tak == false)
+    Odpowiedz(pytanieId == "dzieciaki", wybrane contains "nie")
+
     not Odpowiedz(pytanieId == "komputery")
     not Pytanie(id == "komputery")
 then
     Pytanie p = new Pytanie();
     p.setId("komputery");
     p.setTekstId("q_computers");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE O ABSURD
+// PYTANIE O ABSURD (jednokrotny wybor: tak / nie)
 // =====================================
 
 rule "Pytanie o absurd"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == false)
-    Odpowiedz(pytanieId == "kowboje", tak == false)
-    Odpowiedz(pytanieId == "rozumiesz", tak == true)
-    Odpowiedz(pytanieId == "dzieciaki", tak == false)
-    Odpowiedz(pytanieId == "komputery", tak == false)
+    Odpowiedz(pytanieId == "komputery", wybrane contains "nie")
+
     not Odpowiedz(pytanieId == "absurd")
     not Pytanie(id == "absurd")
 then
     Pytanie p = new Pytanie();
     p.setId("absurd");
-    p.setTekstId("q_outrageous");
+    p.setTekstId("q_outageous");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE O NIEUMARLYCH
+// PYTANIE O NIEUMARLYCH (jednokrotny wybor: tak / nie)
 // =====================================
 
 rule "Pytanie o nieumarlych"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == false)
-    Odpowiedz(pytanieId == "kowboje", tak == false)
-    Odpowiedz(pytanieId == "rozumiesz", tak == true)
-    Odpowiedz(pytanieId == "dzieciaki", tak == false)
-    Odpowiedz(pytanieId == "komputery", tak == false)
-    Odpowiedz(pytanieId == "absurd", tak == false)
+    Odpowiedz(pytanieId == "absurd", wybrane contains "nie")
+
     not Odpowiedz(pytanieId == "nieumarli")
     not Pytanie(id == "nieumarli")
 then
     Pytanie p = new Pytanie();
     p.setId("nieumarli");
     p.setTekstId("q_undead");
+    p.setTyp("single");
+    p.setOpcje(new java.util.ArrayList(java.util.Arrays.asList("tak", "nie")));
 
     insert(p);
 end
 
 
 // =====================================
-// PYTANIE O ODJAZD
+// PRZYKLAD PYTANIA WIELOKROTNEGO WYBORU (nieaktywny - w komentarzu)
+// Odkomentowac i dodac klucze q_elements, zwierzeta, roboty, kosmos
+// w questions.properties, aby uzyc.
 // =====================================
-
-rule "Pytanie o odjazd"
-when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == false)
-    Odpowiedz(pytanieId == "kowboje", tak == false)
-    Odpowiedz(pytanieId == "rozumiesz", tak == false)
-    not Odpowiedz(pytanieId == "odjazd")
-    not Pytanie(id == "odjazd")
-then
-    Pytanie p = new Pytanie();
-    p.setId("odjazd");
-    p.setTekstId("q_awesome_way");
-
-    insert(p);
-end
+//
+// rule "Pytanie o elementy"
+// when
+//     Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+//     not Odpowiedz(pytanieId == "elementy")
+//     not Pytanie(id == "elementy")
+// then
+//     Pytanie p = new Pytanie();
+//     p.setId("elementy");
+//     p.setTekstId("q_elements");
+//     p.setTyp("multi");   // "single" = radio buttony, "multi" = checkboxy
+//     p.setOpcje(new java.util.ArrayList(
+//         java.util.Arrays.asList("zwierzeta", "roboty", "kosmos")));
+//     insert(p);
+// end
+//
+// Reguly dla odpowiedzi wielokrotnych sprawdzaja kazda opcje osobno:
+//     Odpowiedz(pytanieId == "elementy", wybrane contains "roboty")
 
 
 // =====================================
@@ -679,26 +630,28 @@ end
 
 
 // =====================================
-// REKOMENDACJE - NINTENDO = TAK
+// REKOMENDACJE - GALAZ NINTENDO
 // =====================================
 
-rule "Rekomendacja Super Mario Bros. Super Show!"
+rule "Rekomendacja Super Mario"
 when
-    Odpowiedz(pytanieId == "gra", tak == true)
-    Odpowiedz(pytanieId == "nintendo", tak == true)
-    not Rekomendacja(kreskowkaId == "super_mario")
+    Odpowiedz(pytanieId == "gra", wybrane contains "tak")
+    Odpowiedz(pytanieId == "nintendo", wybrane contains "tak")
+
+    not Rekomendacja(kreskowkaId == "super_mario_bros")
 then
     Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("super_mario");
+    r.setKreskowkaId("super_mario_bros");
 
     insert(r);
 end
 
 
-rule "Rekomendacja Captain N: The Game Master"
+rule "Rekomendacja Captain N"
 when
-    Odpowiedz(pytanieId == "gra", tak == true)
-    Odpowiedz(pytanieId == "nintendo", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "tak")
+    Odpowiedz(pytanieId == "nintendo", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "captain_n")
 then
     Rekomendacja r = new Rekomendacja();
@@ -708,14 +661,15 @@ then
 end
 
 
-rule "Rekomendacja The Adventures of Super Mario Bros. 3"
+rule "Rekomendacja Adventures of Super Mario Bros 3"
 when
-    Odpowiedz(pytanieId == "gra", tak == true)
-    Odpowiedz(pytanieId == "nintendo", tak == true)
-    not Rekomendacja(kreskowkaId == "super_mario_3")
+    Odpowiedz(pytanieId == "gra", wybrane contains "tak")
+    Odpowiedz(pytanieId == "nintendo", wybrane contains "tak")
+
+    not Rekomendacja(kreskowkaId == "adventures_super_mario_bros_3")
 then
     Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("super_mario_3");
+    r.setKreskowkaId("adventures_super_mario_bros_3");
 
     insert(r);
 end
@@ -723,8 +677,9 @@ end
 
 rule "Rekomendacja Super Mario World"
 when
-    Odpowiedz(pytanieId == "gra", tak == true)
-    Odpowiedz(pytanieId == "nintendo", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "tak")
+    Odpowiedz(pytanieId == "nintendo", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "super_mario_world")
 then
     Rekomendacja r = new Rekomendacja();
@@ -734,14 +689,15 @@ then
 end
 
 
-rule "Rekomendacja The Legend of Zelda"
+rule "Rekomendacja Zelda"
 when
-    Odpowiedz(pytanieId == "gra", tak == true)
-    Odpowiedz(pytanieId == "nintendo", tak == true)
-    not Rekomendacja(kreskowkaId == "zelda")
+    Odpowiedz(pytanieId == "gra", wybrane contains "tak")
+    Odpowiedz(pytanieId == "nintendo", wybrane contains "tak")
+
+    not Rekomendacja(kreskowkaId == "legend_of_zelda")
 then
     Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("zelda");
+    r.setKreskowkaId("legend_of_zelda");
 
     insert(r);
 end
@@ -749,8 +705,9 @@ end
 
 rule "Rekomendacja Pokemon"
 when
-    Odpowiedz(pytanieId == "gra", tak == true)
-    Odpowiedz(pytanieId == "nintendo", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "tak")
+    Odpowiedz(pytanieId == "nintendo", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "pokemon")
 then
     Rekomendacja r = new Rekomendacja();
@@ -760,14 +717,11 @@ then
 end
 
 
-// =====================================
-// REKOMENDACJE - NINTENDO = NIE
-// =====================================
-
-rule "Rekomendacja Adventures of Sonic the Hedgehog"
+rule "Rekomendacja Sonic"
 when
-    Odpowiedz(pytanieId == "gra", tak == true)
-    Odpowiedz(pytanieId == "nintendo", tak == false)
+    Odpowiedz(pytanieId == "gra", wybrane contains "tak")
+    Odpowiedz(pytanieId == "nintendo", wybrane contains "nie")
+
     not Rekomendacja(kreskowkaId == "sonic")
 then
     Rekomendacja r = new Rekomendacja();
@@ -779,8 +733,9 @@ end
 
 rule "Rekomendacja Mega Man"
 when
-    Odpowiedz(pytanieId == "gra", tak == true)
-    Odpowiedz(pytanieId == "nintendo", tak == false)
+    Odpowiedz(pytanieId == "gra", wybrane contains "tak")
+    Odpowiedz(pytanieId == "nintendo", wybrane contains "nie")
+
     not Rekomendacja(kreskowkaId == "mega_man")
 then
     Rekomendacja r = new Rekomendacja();
@@ -790,10 +745,11 @@ then
 end
 
 
-rule "Rekomendacja Mortal Kombat: Defenders of the Realm"
+rule "Rekomendacja Mortal Kombat"
 when
-    Odpowiedz(pytanieId == "gra", tak == true)
-    Odpowiedz(pytanieId == "nintendo", tak == false)
+    Odpowiedz(pytanieId == "gra", wybrane contains "tak")
+    Odpowiedz(pytanieId == "nintendo", wybrane contains "nie")
+
     not Rekomendacja(kreskowkaId == "mortal_kombat")
 then
     Rekomendacja r = new Rekomendacja();
@@ -805,8 +761,9 @@ end
 
 rule "Rekomendacja Double Dragon"
 when
-    Odpowiedz(pytanieId == "gra", tak == true)
-    Odpowiedz(pytanieId == "nintendo", tak == false)
+    Odpowiedz(pytanieId == "gra", wybrane contains "tak")
+    Odpowiedz(pytanieId == "nintendo", wybrane contains "nie")
+
     not Rekomendacja(kreskowkaId == "double_dragon")
 then
     Rekomendacja r = new Rekomendacja();
@@ -816,10 +773,11 @@ then
 end
 
 
-rule "Rekomendacja Wing Commander Academy"
+rule "Rekomendacja Wing Commander"
 when
-    Odpowiedz(pytanieId == "gra", tak == true)
-    Odpowiedz(pytanieId == "nintendo", tak == false)
+    Odpowiedz(pytanieId == "gra", wybrane contains "tak")
+    Odpowiedz(pytanieId == "nintendo", wybrane contains "nie")
+
     not Rekomendacja(kreskowkaId == "wing_commander")
 then
     Rekomendacja r = new Rekomendacja();
@@ -831,8 +789,9 @@ end
 
 rule "Rekomendacja Street Fighter"
 when
-    Odpowiedz(pytanieId == "gra", tak == true)
-    Odpowiedz(pytanieId == "nintendo", tak == false)
+    Odpowiedz(pytanieId == "gra", wybrane contains "tak")
+    Odpowiedz(pytanieId == "nintendo", wybrane contains "nie")
+
     not Rekomendacja(kreskowkaId == "street_fighter")
 then
     Rekomendacja r = new Rekomendacja();
@@ -843,13 +802,14 @@ end
 
 
 // =====================================
-// REKOMENDACJE - CELEBRYTE = TAK
+// REKOMENDACJE - CELEBRYCI
 // =====================================
 
-rule "Rekomendacja Chuck Norris: Karate Kommandos"
+rule "Rekomendacja Chuck Norris"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "chuck_norris")
 then
     Rekomendacja r = new Rekomendacja();
@@ -861,8 +821,9 @@ end
 
 rule "Rekomendacja Mister T"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "mister_t")
 then
     Rekomendacja r = new Rekomendacja();
@@ -873,15 +834,16 @@ end
 
 
 // =====================================
-// REKOMENDACJE - KOTY = TAK
+// REKOMENDACJE - ZWIERZETA
 // =====================================
 
 rule "Rekomendacja ThunderCats"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "tak")
+    Odpowiedz(pytanieId == "koty", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "thundercats")
 then
     Rekomendacja r = new Rekomendacja();
@@ -891,12 +853,13 @@ then
 end
 
 
-rule "Rekomendacja SWAT Kats"
+rule "Rekomendacja Swat Kats"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "tak")
+    Odpowiedz(pytanieId == "koty", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "swat_kats")
 then
     Rekomendacja r = new Rekomendacja();
@@ -906,21 +869,18 @@ then
 end
 
 
-// =====================================
-// REKOMENDACJE - GRYZONIE = TAK
-// =====================================
-
 rule "Rekomendacja Biker Mice from Mars"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == true)
-    not Rekomendacja(kreskowkaId == "biker_mice")
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "tak")
+    Odpowiedz(pytanieId == "koty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "gryzonie", wybrane contains "tak")
+
+    not Rekomendacja(kreskowkaId == "biker_mice_from_mars")
 then
     Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("biker_mice");
+    r.setKreskowkaId("biker_mice_from_mars");
 
     insert(r);
 end
@@ -928,11 +888,12 @@ end
 
 rule "Rekomendacja Danger Mouse"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "tak")
+    Odpowiedz(pytanieId == "koty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "gryzonie", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "danger_mouse")
 then
     Rekomendacja r = new Rekomendacja();
@@ -942,38 +903,47 @@ then
 end
 
 
-rule "Rekomendacja Chip 'N Dale Rescue Rangers"
+rule "Rekomendacja Chip n Dale"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == true)
-    not Rekomendacja(kreskowkaId == "chip_n_dale")
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "tak")
+    Odpowiedz(pytanieId == "koty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "gryzonie", wybrane contains "tak")
+
+    not Rekomendacja(kreskowkaId == "chip_n_dale_rescue_rangers")
 then
     Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("chip_n_dale");
+    r.setKreskowkaId("chip_n_dale_rescue_rangers");
 
     insert(r);
 end
 
 
-// =====================================
-// REKOMENDACJE - DINOZAURY = TAK
-// =====================================
-
-rule "Rekomendacja Cadillacs and Dinosaurs - dinozaury tak"
+rule "Rekomendacja Cadillacs and Dinosaurs"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == false)
-    Odpowiedz(pytanieId == "dinozaury", tak == true)
-    not Rekomendacja(kreskowkaId == "cadillacs")
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "tak") and
+        Odpowiedz(pytanieId == "koty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "gryzonie", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "dinozaury", wybrane contains "tak")
+    )
+    or
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "film", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "postapo", wybrane contains "tak")
+    )
+
+    not Rekomendacja(kreskowkaId == "cadillacs_and_dinosaurs")
 then
     Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("cadillacs");
+    r.setKreskowkaId("cadillacs_and_dinosaurs");
 
     insert(r);
 end
@@ -981,12 +951,13 @@ end
 
 rule "Rekomendacja Extreme Dinosaurs"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == false)
-    Odpowiedz(pytanieId == "dinozaury", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "tak")
+    Odpowiedz(pytanieId == "koty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "gryzonie", wybrane contains "nie")
+    Odpowiedz(pytanieId == "dinozaury", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "extreme_dinosaurs")
 then
     Rekomendacja r = new Rekomendacja();
@@ -998,12 +969,13 @@ end
 
 rule "Rekomendacja Dinosaucers"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == false)
-    Odpowiedz(pytanieId == "dinozaury", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "tak")
+    Odpowiedz(pytanieId == "koty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "gryzonie", wybrane contains "nie")
+    Odpowiedz(pytanieId == "dinozaury", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "dinosaucers")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1015,12 +987,13 @@ end
 
 rule "Rekomendacja Dino-Riders"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == false)
-    Odpowiedz(pytanieId == "dinozaury", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "tak")
+    Odpowiedz(pytanieId == "koty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "gryzonie", wybrane contains "nie")
+    Odpowiedz(pytanieId == "dinozaury", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "dino_riders")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1030,19 +1003,16 @@ then
 end
 
 
-// =====================================
-// REKOMENDACJE - KACZKI = TAK
-// =====================================
-
 rule "Rekomendacja Count Duckula"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == false)
-    Odpowiedz(pytanieId == "dinozaury", tak == false)
-    Odpowiedz(pytanieId == "kaczki", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "tak")
+    Odpowiedz(pytanieId == "koty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "gryzonie", wybrane contains "nie")
+    Odpowiedz(pytanieId == "dinozaury", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kaczki", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "count_duckula")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1054,13 +1024,14 @@ end
 
 rule "Rekomendacja DuckTales"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == false)
-    Odpowiedz(pytanieId == "dinozaury", tak == false)
-    Odpowiedz(pytanieId == "kaczki", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "tak")
+    Odpowiedz(pytanieId == "koty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "gryzonie", wybrane contains "nie")
+    Odpowiedz(pytanieId == "dinozaury", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kaczki", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "ducktales")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1072,13 +1043,14 @@ end
 
 rule "Rekomendacja Darkwing Duck"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == false)
-    Odpowiedz(pytanieId == "dinozaury", tak == false)
-    Odpowiedz(pytanieId == "kaczki", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "tak")
+    Odpowiedz(pytanieId == "koty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "gryzonie", wybrane contains "nie")
+    Odpowiedz(pytanieId == "dinozaury", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kaczki", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "darkwing_duck")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1088,58 +1060,57 @@ then
 end
 
 
-// =====================================
-// REKOMENDACJE - MISIE = TAK
-// =====================================
-
 rule "Rekomendacja TaleSpin"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == false)
-    Odpowiedz(pytanieId == "dinozaury", tak == false)
-    Odpowiedz(pytanieId == "kaczki", tak == false)
-    Odpowiedz(pytanieId == "misie", tak == true)
-    not Rekomendacja(kreskowkaId == "talespin")
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "tak")
+    Odpowiedz(pytanieId == "koty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "gryzonie", wybrane contains "nie")
+    Odpowiedz(pytanieId == "dinozaury", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kaczki", wybrane contains "nie")
+    Odpowiedz(pytanieId == "niedzwiedzie", wybrane contains "tak")
+
+    not Rekomendacja(kreskowkaId == "tailspin")
 then
     Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("talespin");
+    r.setKreskowkaId("tailspin");
 
     insert(r);
 end
 
 
-rule "Rekomendacja Disney's Adventures of the Gummi Bears"
+rule "Rekomendacja Gummi Bears"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == false)
-    Odpowiedz(pytanieId == "dinozaury", tak == false)
-    Odpowiedz(pytanieId == "kaczki", tak == false)
-    Odpowiedz(pytanieId == "misie", tak == true)
-    not Rekomendacja(kreskowkaId == "gummi_bears")
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "tak")
+    Odpowiedz(pytanieId == "koty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "gryzonie", wybrane contains "nie")
+    Odpowiedz(pytanieId == "dinozaury", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kaczki", wybrane contains "nie")
+    Odpowiedz(pytanieId == "niedzwiedzie", wybrane contains "tak")
+
+    not Rekomendacja(kreskowkaId == "disneys_adventures_gummi_bears")
 then
     Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("gummi_bears");
+    r.setKreskowkaId("disneys_adventures_gummi_bears");
 
     insert(r);
 end
 
 
-rule "Rekomendacja The Care Bears"
+rule "Rekomendacja Care Bears"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == false)
-    Odpowiedz(pytanieId == "dinozaury", tak == false)
-    Odpowiedz(pytanieId == "kaczki", tak == false)
-    Odpowiedz(pytanieId == "misie", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "tak")
+    Odpowiedz(pytanieId == "koty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "gryzonie", wybrane contains "nie")
+    Odpowiedz(pytanieId == "dinozaury", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kaczki", wybrane contains "nie")
+    Odpowiedz(pytanieId == "niedzwiedzie", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "care_bears")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1149,72 +1120,92 @@ then
 end
 
 
-// =====================================
-// REKOMENDACJE - MALPY = TAK
-// =====================================
-
-rule "Rekomendacja Captain Simian and the Space Monkeys - malpy tak"
+rule "Rekomendacja Captain Simian"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == false)
-    Odpowiedz(pytanieId == "dinozaury", tak == false)
-    Odpowiedz(pytanieId == "kaczki", tak == false)
-    Odpowiedz(pytanieId == "misie", tak == false)
-    Odpowiedz(pytanieId == "malpy", tak == true)
-    not Rekomendacja(kreskowkaId == "space_monkeys")
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "tak") and
+        Odpowiedz(pytanieId == "koty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "gryzonie", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "dinozaury", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "kaczki", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "niedzwiedzie", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "malpy", wybrane contains "tak")
+    )
+    or
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "film", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "postapo", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "miecze", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wojsko", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "kosmos", wybrane contains "tak")
+    )
+
+    not Rekomendacja(kreskowkaId == "captain_simian")
 then
     Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("space_monkeys");
+    r.setKreskowkaId("captain_simian");
 
     insert(r);
 end
 
 
-// =====================================
-// REKOMENDACJE - KROWY = TAK
-// =====================================
-
-rule "Rekomendacja Wild West Cowboys of Moo Mesa - krowy tak"
+rule "Rekomendacja Wild West Cowboys"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == false)
-    Odpowiedz(pytanieId == "dinozaury", tak == false)
-    Odpowiedz(pytanieId == "kaczki", tak == false)
-    Odpowiedz(pytanieId == "misie", tak == false)
-    Odpowiedz(pytanieId == "malpy", tak == false)
-    Odpowiedz(pytanieId == "krowy", tak == true)
-    not Rekomendacja(kreskowkaId == "moo_mesa")
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "tak") and
+        Odpowiedz(pytanieId == "koty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "gryzonie", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "dinozaury", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "kaczki", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "niedzwiedzie", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "malpy", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "krowy", wybrane contains "tak")
+    )
+    or
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "film", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "postapo", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "miecze", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wojsko", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "kosmos", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "kowboje", wybrane contains "tak")
+    )
+
+    not Rekomendacja(kreskowkaId == "wild_west_cowboys")
 then
     Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("moo_mesa");
+    r.setKreskowkaId("wild_west_cowboys");
 
     insert(r);
 end
 
-
-// =====================================
-// REKOMENDACJE - ABOMINACJE = TAK
-// =====================================
 
 rule "Rekomendacja Smurfs"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == false)
-    Odpowiedz(pytanieId == "dinozaury", tak == false)
-    Odpowiedz(pytanieId == "kaczki", tak == false)
-    Odpowiedz(pytanieId == "misie", tak == false)
-    Odpowiedz(pytanieId == "malpy", tak == false)
-    Odpowiedz(pytanieId == "krowy", tak == false)
-    Odpowiedz(pytanieId == "abominacje", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "tak")
+    Odpowiedz(pytanieId == "koty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "gryzonie", wybrane contains "nie")
+    Odpowiedz(pytanieId == "dinozaury", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kaczki", wybrane contains "nie")
+    Odpowiedz(pytanieId == "niedzwiedzie", wybrane contains "nie")
+    Odpowiedz(pytanieId == "malpy", wybrane contains "nie")
+    Odpowiedz(pytanieId == "krowy", wybrane contains "nie")
+    Odpowiedz(pytanieId == "abominacje", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "smurfs")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1226,17 +1217,18 @@ end
 
 rule "Rekomendacja Snorks"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == false)
-    Odpowiedz(pytanieId == "dinozaury", tak == false)
-    Odpowiedz(pytanieId == "kaczki", tak == false)
-    Odpowiedz(pytanieId == "misie", tak == false)
-    Odpowiedz(pytanieId == "malpy", tak == false)
-    Odpowiedz(pytanieId == "krowy", tak == false)
-    Odpowiedz(pytanieId == "abominacje", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "tak")
+    Odpowiedz(pytanieId == "koty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "gryzonie", wybrane contains "nie")
+    Odpowiedz(pytanieId == "dinozaury", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kaczki", wybrane contains "nie")
+    Odpowiedz(pytanieId == "niedzwiedzie", wybrane contains "nie")
+    Odpowiedz(pytanieId == "malpy", wybrane contains "nie")
+    Odpowiedz(pytanieId == "krowy", wybrane contains "nie")
+    Odpowiedz(pytanieId == "abominacje", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "snorks")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1246,27 +1238,24 @@ then
 end
 
 
-// =====================================
-// REKOMENDACJE - ABOMINACJE = NIE
-// =====================================
-
 rule "Rekomendacja Teenage Mutant Ninja Turtles"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == false)
-    Odpowiedz(pytanieId == "dinozaury", tak == false)
-    Odpowiedz(pytanieId == "kaczki", tak == false)
-    Odpowiedz(pytanieId == "misie", tak == false)
-    Odpowiedz(pytanieId == "malpy", tak == false)
-    Odpowiedz(pytanieId == "krowy", tak == false)
-    Odpowiedz(pytanieId == "abominacje", tak == false)
-    not Rekomendacja(kreskowkaId == "tmnt")
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "tak")
+    Odpowiedz(pytanieId == "koty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "gryzonie", wybrane contains "nie")
+    Odpowiedz(pytanieId == "dinozaury", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kaczki", wybrane contains "nie")
+    Odpowiedz(pytanieId == "niedzwiedzie", wybrane contains "nie")
+    Odpowiedz(pytanieId == "malpy", wybrane contains "nie")
+    Odpowiedz(pytanieId == "krowy", wybrane contains "nie")
+    Odpowiedz(pytanieId == "abominacje", wybrane contains "nie")
+
+    not Rekomendacja(kreskowkaId == "teenage_mutant_ninja_turtles")
 then
     Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("tmnt");
+    r.setKreskowkaId("teenage_mutant_ninja_turtles");
 
     insert(r);
 end
@@ -1274,17 +1263,18 @@ end
 
 rule "Rekomendacja Street Sharks"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == false)
-    Odpowiedz(pytanieId == "dinozaury", tak == false)
-    Odpowiedz(pytanieId == "kaczki", tak == false)
-    Odpowiedz(pytanieId == "misie", tak == false)
-    Odpowiedz(pytanieId == "malpy", tak == false)
-    Odpowiedz(pytanieId == "krowy", tak == false)
-    Odpowiedz(pytanieId == "abominacje", tak == false)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "tak")
+    Odpowiedz(pytanieId == "koty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "gryzonie", wybrane contains "nie")
+    Odpowiedz(pytanieId == "dinozaury", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kaczki", wybrane contains "nie")
+    Odpowiedz(pytanieId == "niedzwiedzie", wybrane contains "nie")
+    Odpowiedz(pytanieId == "malpy", wybrane contains "nie")
+    Odpowiedz(pytanieId == "krowy", wybrane contains "nie")
+    Odpowiedz(pytanieId == "abominacje", wybrane contains "nie")
+
     not Rekomendacja(kreskowkaId == "street_sharks")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1296,17 +1286,18 @@ end
 
 rule "Rekomendacja Gargoyles"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == true)
-    Odpowiedz(pytanieId == "koty", tak == false)
-    Odpowiedz(pytanieId == "gryzonie", tak == false)
-    Odpowiedz(pytanieId == "dinozaury", tak == false)
-    Odpowiedz(pytanieId == "kaczki", tak == false)
-    Odpowiedz(pytanieId == "misie", tak == false)
-    Odpowiedz(pytanieId == "malpy", tak == false)
-    Odpowiedz(pytanieId == "krowy", tak == false)
-    Odpowiedz(pytanieId == "abominacje", tak == false)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "tak")
+    Odpowiedz(pytanieId == "koty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "gryzonie", wybrane contains "nie")
+    Odpowiedz(pytanieId == "dinozaury", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kaczki", wybrane contains "nie")
+    Odpowiedz(pytanieId == "niedzwiedzie", wybrane contains "nie")
+    Odpowiedz(pytanieId == "malpy", wybrane contains "nie")
+    Odpowiedz(pytanieId == "krowy", wybrane contains "nie")
+    Odpowiedz(pytanieId == "abominacje", wybrane contains "nie")
+
     not Rekomendacja(kreskowkaId == "gargoyles")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1317,15 +1308,16 @@ end
 
 
 // =====================================
-// REKOMENDACJE - ROBOTY = TAK
+// REKOMENDACJE - ROBOTY
 // =====================================
 
 rule "Rekomendacja Robotech"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "robotech")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1337,10 +1329,11 @@ end
 
 rule "Rekomendacja Voltron"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "voltron")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1352,10 +1345,11 @@ end
 
 rule "Rekomendacja Transformers"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "transformers")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1367,31 +1361,46 @@ end
 
 rule "Rekomendacja Challenge of the GoBots"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == true)
-    not Rekomendacja(kreskowkaId == "gobots")
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "tak")
+
+    not Rekomendacja(kreskowkaId == "challenge_of_the_gobots")
 then
     Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("gobots");
+    r.setKreskowkaId("challenge_of_the_gobots");
 
     insert(r);
 end
 
 
 // =====================================
-// REKOMENDACJE - FILM R = TAK
+// REKOMENDACJE - FILMY
 // =====================================
 
-rule "Rekomendacja Rambo and the Force of Freedom - film_r tak"
+rule "Rekomendacja Rambo"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == true)
-    Odpowiedz(pytanieId == "film_r", tak == true)
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "film", wybrane contains "tak") and
+        Odpowiedz(pytanieId == "film_r", wybrane contains "tak")
+    )
+    or
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "film", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "postapo", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "miecze", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wojsko", wybrane contains "tak")
+    )
+
     not Rekomendacja(kreskowkaId == "rambo")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1401,14 +1410,28 @@ then
 end
 
 
-rule "Rekomendacja Robocop: The Animated Series - film_r tak"
+rule "Rekomendacja RoboCop"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == true)
-    Odpowiedz(pytanieId == "film_r", tak == true)
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "film", wybrane contains "tak") and
+        Odpowiedz(pytanieId == "film_r", wybrane contains "tak")
+    )
+    or
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "film", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "postapo", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "miecze", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wojsko", wybrane contains "tak")
+    )
+
     not Rekomendacja(kreskowkaId == "robocop")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1418,14 +1441,26 @@ then
 end
 
 
-rule "Rekomendacja Highlander: The Animated Series - film_r tak"
+rule "Rekomendacja Highlander"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == true)
-    Odpowiedz(pytanieId == "film_r", tak == true)
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "film", wybrane contains "tak") and
+        Odpowiedz(pytanieId == "film_r", wybrane contains "tak")
+    )
+    or
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "film", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "postapo", wybrane contains "tak")
+    )
+
     not Rekomendacja(kreskowkaId == "highlander")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1435,39 +1470,55 @@ then
 end
 
 
-// =====================================
-// REKOMENDACJE - FILM R = NIE
-// =====================================
-
-rule "Rekomendacja Star Wars: Ewoks"
+rule "Rekomendacja Star Wars Droids"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == true)
-    Odpowiedz(pytanieId == "film_r", tak == false)
-    not Rekomendacja(kreskowkaId == "ewoks")
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "tak")
+    Odpowiedz(pytanieId == "film_r", wybrane contains "nie")
+
+    not Rekomendacja(kreskowkaId == "star_wars_droids")
 then
     Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("ewoks");
+    r.setKreskowkaId("star_wars_droids");
 
     insert(r);
 end
 
 
-rule "Rekomendacja Star Wars: Droids"
+rule "Rekomendacja Star Wars Ewoks"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == true)
-    Odpowiedz(pytanieId == "film_r", tak == false)
-    not Rekomendacja(kreskowkaId == "droids")
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "tak")
+    Odpowiedz(pytanieId == "film_r", wybrane contains "nie")
+
+    not Rekomendacja(kreskowkaId == "star_wars_ewoks")
 then
     Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("droids");
+    r.setKreskowkaId("star_wars_ewoks");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja James Bond Jr"
+when
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "tak")
+    Odpowiedz(pytanieId == "film_r", wybrane contains "nie")
+
+    not Rekomendacja(kreskowkaId == "james_bond_jr")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("james_bond_jr");
 
     insert(r);
 end
@@ -1475,12 +1526,13 @@ end
 
 rule "Rekomendacja Extreme Ghostbusters"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == true)
-    Odpowiedz(pytanieId == "film_r", tak == false)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "tak")
+    Odpowiedz(pytanieId == "film_r", wybrane contains "nie")
+
     not Rekomendacja(kreskowkaId == "extreme_ghostbusters")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1492,12 +1544,13 @@ end
 
 rule "Rekomendacja The Real Ghostbusters"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == true)
-    Odpowiedz(pytanieId == "film_r", tak == false)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "tak")
+    Odpowiedz(pytanieId == "film_r", wybrane contains "nie")
+
     not Rekomendacja(kreskowkaId == "real_ghostbusters")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1507,35 +1560,32 @@ then
 end
 
 
-rule "Rekomendacja James Bond Jr."
-when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == true)
-    Odpowiedz(pytanieId == "film_r", tak == false)
-    not Rekomendacja(kreskowkaId == "james_bond_jr")
-then
-    Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("james_bond_jr");
-
-    insert(r);
-end
-
-
 // =====================================
-// REKOMENDACJE - POSTAPOKALIPSE = TAK
+// REKOMENDACJE - POSTAPOKALIPTYCZNE
 // =====================================
 
-rule "Rekomendacja Spiral Zone - postapo tak"
+rule "Rekomendacja Spiral Zone"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == true)
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "film", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "postapo", wybrane contains "tak")
+    )
+    or
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "film", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "postapo", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "miecze", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wojsko", wybrane contains "tak")
+    )
+
     not Rekomendacja(kreskowkaId == "spiral_zone")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1545,53 +1595,27 @@ then
 end
 
 
-rule "Rekomendacja Highlander: The Animated Series - postapo tak"
+rule "Rekomendacja Thundarr"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == true)
-    not Rekomendacja(kreskowkaId == "highlander")
-then
-    Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("highlander");
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "film", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "postapo", wybrane contains "tak")
+    )
+    or
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "film", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "postapo", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "miecze", wybrane contains "tak")
+    )
 
-    insert(r);
-end
-
-
-rule "Rekomendacja Cadillacs and Dinosaurs - postapo tak"
-when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == true)
-    not Rekomendacja(kreskowkaId == "cadillacs")
-then
-    Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("cadillacs");
-
-    insert(r);
-end
-
-
-// =====================================
-// REKOMENDACJE - MIECZE I MAGIE = TAK
-// =====================================
-
-rule "Rekomendacja Thundarr the Barbarian"
-when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == true)
     not Rekomendacja(kreskowkaId == "thundarr")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1601,19 +1625,24 @@ then
 end
 
 
-rule "Rekomendacja The Pirates of Dark Water"
+// =====================================
+// REKOMENDACJE - FANTASY
+// =====================================
+
+rule "Rekomendacja Pirates of Dark Water"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == true)
-    not Rekomendacja(kreskowkaId == "dark_water")
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "tak")
+
+    not Rekomendacja(kreskowkaId == "pirates_of_dark_water")
 then
     Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("dark_water");
+    r.setKreskowkaId("pirates_of_dark_water");
 
     insert(r);
 end
@@ -1621,13 +1650,14 @@ end
 
 rule "Rekomendacja Visionaries"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "visionaries")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1637,15 +1667,16 @@ then
 end
 
 
-rule "Rekomendacja King Arthur and the Knights of Justice"
+rule "Rekomendacja King Arthur"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "king_arthur")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1655,15 +1686,16 @@ then
 end
 
 
-rule "Rekomendacja Conan the Adventurer"
+rule "Rekomendacja Conan"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "conan")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1673,15 +1705,35 @@ then
 end
 
 
-rule "Rekomendacja He-Man and the Masters of the Universe"
+rule "Rekomendacja Dungeons and Dragons"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "tak")
+
+    not Rekomendacja(kreskowkaId == "dungeons_and_dragons")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("dungeons_and_dragons");
+
+    insert(r);
+end
+
+
+rule "Rekomendacja He-Man"
+when
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "he_man")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1691,56 +1743,40 @@ then
 end
 
 
-rule "Rekomendacja She-Ra, Princess of Power"
+rule "Rekomendacja She-Ra"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == true)
-    not Rekomendacja(kreskowkaId == "she_ra")
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "tak")
+
+    not Rekomendacja(kreskowkaId == "shera")
 then
     Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("she_ra");
-
-    insert(r);
-end
-
-
-rule "Rekomendacja Dungeons & Dragons"
-when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == true)
-    not Rekomendacja(kreskowkaId == "dungeons_dragons")
-then
-    Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("dungeons_dragons");
+    r.setKreskowkaId("shera");
 
     insert(r);
 end
 
 
 // =====================================
-// REKOMENDACJE - WOJSKO I POLICJE = TAK
+// REKOMENDACJE - WOJSKO I PRAWO
 // =====================================
 
 rule "Rekomendacja C.O.P.S."
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wojsko", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "cops")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1752,14 +1788,15 @@ end
 
 rule "Rekomendacja G.I. Joe"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wojsko", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "gi_joe")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1771,14 +1808,15 @@ end
 
 rule "Rekomendacja M.A.S.K."
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wojsko", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "mask")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1788,73 +1826,31 @@ then
 end
 
 
-rule "Rekomendacja Rambo and the Force of Freedom - wojsko tak"
+rule "Rekomendacja Exosquad"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == true)
-    not Rekomendacja(kreskowkaId == "rambo")
-then
-    Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("rambo");
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "film", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "postapo", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "miecze", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wojsko", wybrane contains "tak")
+    )
+    or
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "film", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "postapo", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "miecze", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wojsko", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "kosmos", wybrane contains "tak")
+    )
 
-    insert(r);
-end
-
-
-rule "Rekomendacja Robocop: The Animated Series - wojsko tak"
-when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == true)
-    not Rekomendacja(kreskowkaId == "robocop")
-then
-    Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("robocop");
-
-    insert(r);
-end
-
-
-rule "Rekomendacja Spiral Zone - wojsko tak"
-when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == true)
-    not Rekomendacja(kreskowkaId == "spiral_zone")
-then
-    Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("spiral_zone");
-
-    insert(r);
-end
-
-
-rule "Rekomendacja Exosquad - wojsko tak"
-when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == true)
     not Rekomendacja(kreskowkaId == "exosquad")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1864,16 +1860,31 @@ then
 end
 
 
-rule "Rekomendacja SilverHawks - wojsko tak"
+rule "Rekomendacja SilverHawks"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == true)
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "film", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "postapo", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "miecze", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wojsko", wybrane contains "tak")
+    )
+    or
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "film", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "postapo", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "miecze", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wojsko", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "kosmos", wybrane contains "tak")
+    )
+
     not Rekomendacja(kreskowkaId == "silverhawks")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1885,14 +1896,15 @@ end
 
 rule "Rekomendacja Centurions"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wojsko", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "centurions")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1904,14 +1916,15 @@ end
 
 rule "Rekomendacja Sky Commanders"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wojsko", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "sky_commanders")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1921,20 +1934,21 @@ then
 end
 
 
-rule "Rekomendacja Sam & Max: Freelance Police"
+rule "Rekomendacja Sam and Max"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == true)
-    not Rekomendacja(kreskowkaId == "sam_max")
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wojsko", wybrane contains "tak")
+
+    not Rekomendacja(kreskowkaId == "sam_and_max")
 then
     Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("sam_max");
+    r.setKreskowkaId("sam_and_max");
 
     insert(r);
 end
@@ -1942,14 +1956,15 @@ end
 
 rule "Rekomendacja Inspector Gadget"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wojsko", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "inspector_gadget")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1959,35 +1974,44 @@ then
 end
 
 
-rule "Rekomendacja BraveStarr - wojsko tak"
+rule "Rekomendacja Galaxy Rangers"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == true)
-    not Rekomendacja(kreskowkaId == "bravestarr")
-then
-    Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("bravestarr");
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "film", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "postapo", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "miecze", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wojsko", wybrane contains "tak")
+    )
+    or
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "film", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "postapo", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "miecze", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wojsko", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "kosmos", wybrane contains "tak")
+    )
+    or
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "film", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "postapo", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "miecze", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wojsko", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "kosmos", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "kowboje", wybrane contains "tak")
+    )
 
-    insert(r);
-end
-
-
-rule "Rekomendacja The Adventures of the Galaxy Rangers - wojsko tak"
-when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == true)
     not Rekomendacja(kreskowkaId == "galaxy_rangers")
 then
     Rekomendacja r = new Rekomendacja();
@@ -1997,216 +2021,150 @@ then
 end
 
 
+rule "Rekomendacja BraveStarr"
+when
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "film", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "postapo", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "miecze", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wojsko", wybrane contains "tak")
+    )
+    or
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "film", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "postapo", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "miecze", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wojsko", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "kosmos", wybrane contains "tak")
+    )
+    or
+    (
+        Odpowiedz(pytanieId == "gra", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "celebryta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "film", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "postapo", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "miecze", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "wojsko", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "kosmos", wybrane contains "nie") and
+        Odpowiedz(pytanieId == "kowboje", wybrane contains "tak")
+    )
+
+    not Rekomendacja(kreskowkaId == "bravestarr")
+then
+    Rekomendacja r = new Rekomendacja();
+    r.setKreskowkaId("bravestarr");
+
+    insert(r);
+end
+
+
 // =====================================
-// REKOMENDACJE - KOSMOS = TAK
+// REKOMENDACJE - KOSMOS
 // =====================================
 
 rule "Rekomendacja Jayce and the Wheeled Warriors"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == true)
-    not Rekomendacja(kreskowkaId == "jayce")
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wojsko", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kosmos", wybrane contains "tak")
+
+    not Rekomendacja(kreskowkaId == "jayce_and_the_wheeled_warriors")
 then
     Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("jayce");
-
-    insert(r);
-end
-
-
-rule "Rekomendacja Exosquad - kosmos tak"
-when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == true)
-    not Rekomendacja(kreskowkaId == "exosquad")
-then
-    Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("exosquad");
-
-    insert(r);
-end
-
-
-rule "Rekomendacja SilverHawks - kosmos tak"
-when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == true)
-    not Rekomendacja(kreskowkaId == "silverhawks")
-then
-    Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("silverhawks");
-
-    insert(r);
-end
-
-
-rule "Rekomendacja Captain Simian and the Space Monkeys - kosmos tak"
-when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == true)
-    not Rekomendacja(kreskowkaId == "space_monkeys")
-then
-    Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("space_monkeys");
-
-    insert(r);
-end
-
-
-rule "Rekomendacja The Adventures of the Galaxy Rangers - kosmos tak"
-when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == true)
-    not Rekomendacja(kreskowkaId == "galaxy_rangers")
-then
-    Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("galaxy_rangers");
-
-    insert(r);
-end
-
-
-rule "Rekomendacja BraveStarr - kosmos tak"
-when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == true)
-    not Rekomendacja(kreskowkaId == "bravestarr")
-then
-    Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("bravestarr");
+    r.setKreskowkaId("jayce_and_the_wheeled_warriors");
 
     insert(r);
 end
 
 
 // =====================================
-// REKOMENDACJE - KOWBOJOW = TAK
+// REKOMENDACJE - NIESAMOWITY SPOSOB
 // =====================================
 
-rule "Rekomendacja Wild West Cowboys of Moo Mesa - kowboje tak"
+rule "Rekomendacja Inhumanoids"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == false)
-    Odpowiedz(pytanieId == "kowboje", tak == true)
-    not Rekomendacja(kreskowkaId == "moo_mesa")
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wojsko", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kosmos", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kowboje", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zrozumienie", wybrane contains "nie")
+    Odpowiedz(pytanieId == "niesamowity_sposob", wybrane contains "tak")
+
+    not Rekomendacja(kreskowkaId == "inhumanoids")
 then
     Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("moo_mesa");
+    r.setKreskowkaId("inhumanoids");
 
     insert(r);
 end
 
 
-rule "Rekomendacja The Adventures of the Galaxy Rangers - kowboje tak"
+rule "Rekomendacja Aeon Flux"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == false)
-    Odpowiedz(pytanieId == "kowboje", tak == true)
-    not Rekomendacja(kreskowkaId == "galaxy_rangers")
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wojsko", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kosmos", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kowboje", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zrozumienie", wybrane contains "nie")
+    Odpowiedz(pytanieId == "niesamowity_sposob", wybrane contains "nie")
+
+    not Rekomendacja(kreskowkaId == "aeon_flux")
 then
     Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("galaxy_rangers");
-
-    insert(r);
-end
-
-
-rule "Rekomendacja BraveStarr - kowboje tak"
-when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == false)
-    Odpowiedz(pytanieId == "kowboje", tak == true)
-    not Rekomendacja(kreskowkaId == "bravestarr")
-then
-    Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("bravestarr");
+    r.setKreskowkaId("aeon_flux");
 
     insert(r);
 end
 
 
 // =====================================
-// REKOMENDACJE - EDUKACJE = TAK
+// REKOMENDACJE - DZIECI I EDUKACJA
 // =====================================
 
-rule "Rekomendacja The Magic School Bus"
+rule "Rekomendacja Magic School Bus"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == false)
-    Odpowiedz(pytanieId == "kowboje", tak == false)
-    Odpowiedz(pytanieId == "rozumiesz", tak == true)
-    Odpowiedz(pytanieId == "dzieciaki", tak == true)
-    Odpowiedz(pytanieId == "edukacja", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wojsko", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kosmos", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kowboje", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zrozumienie", wybrane contains "tak")
+    Odpowiedz(pytanieId == "dzieciaki", wybrane contains "tak")
+    Odpowiedz(pytanieId == "edukacja", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "magic_school_bus")
 then
     Rekomendacja r = new Rekomendacja();
@@ -2216,21 +2174,22 @@ then
 end
 
 
-rule "Rekomendacja Captain Planet and the Planeteers"
+rule "Rekomendacja Captain Planet"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == false)
-    Odpowiedz(pytanieId == "kowboje", tak == false)
-    Odpowiedz(pytanieId == "rozumiesz", tak == true)
-    Odpowiedz(pytanieId == "dzieciaki", tak == true)
-    Odpowiedz(pytanieId == "edukacja", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wojsko", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kosmos", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kowboje", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zrozumienie", wybrane contains "tak")
+    Odpowiedz(pytanieId == "dzieciaki", wybrane contains "tak")
+    Odpowiedz(pytanieId == "edukacja", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "captain_planet")
 then
     Rekomendacja r = new Rekomendacja();
@@ -2240,25 +2199,22 @@ then
 end
 
 
-// =====================================
-// REKOMENDACJE - EDUKACJE = NIE
-// =====================================
-
 rule "Rekomendacja Bionic Six"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == false)
-    Odpowiedz(pytanieId == "kowboje", tak == false)
-    Odpowiedz(pytanieId == "rozumiesz", tak == true)
-    Odpowiedz(pytanieId == "dzieciaki", tak == true)
-    Odpowiedz(pytanieId == "edukacja", tak == false)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wojsko", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kosmos", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kowboje", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zrozumienie", wybrane contains "tak")
+    Odpowiedz(pytanieId == "dzieciaki", wybrane contains "tak")
+    Odpowiedz(pytanieId == "edukacja", wybrane contains "nie")
+
     not Rekomendacja(kreskowkaId == "bionic_six")
 then
     Rekomendacja r = new Rekomendacja();
@@ -2270,19 +2226,20 @@ end
 
 rule "Rekomendacja Mighty Max"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == false)
-    Odpowiedz(pytanieId == "kowboje", tak == false)
-    Odpowiedz(pytanieId == "rozumiesz", tak == true)
-    Odpowiedz(pytanieId == "dzieciaki", tak == true)
-    Odpowiedz(pytanieId == "edukacja", tak == false)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wojsko", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kosmos", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kowboje", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zrozumienie", wybrane contains "tak")
+    Odpowiedz(pytanieId == "dzieciaki", wybrane contains "tak")
+    Odpowiedz(pytanieId == "edukacja", wybrane contains "nie")
+
     not Rekomendacja(kreskowkaId == "mighty_max")
 then
     Rekomendacja r = new Rekomendacja();
@@ -2292,21 +2249,22 @@ then
 end
 
 
-rule "Rekomendacja The Real Adventures of Jonny Quest"
+rule "Rekomendacja Jonny Quest"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == false)
-    Odpowiedz(pytanieId == "kowboje", tak == false)
-    Odpowiedz(pytanieId == "rozumiesz", tak == true)
-    Odpowiedz(pytanieId == "dzieciaki", tak == true)
-    Odpowiedz(pytanieId == "edukacja", tak == false)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wojsko", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kosmos", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kowboje", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zrozumienie", wybrane contains "tak")
+    Odpowiedz(pytanieId == "dzieciaki", wybrane contains "tak")
+    Odpowiedz(pytanieId == "edukacja", wybrane contains "nie")
+
     not Rekomendacja(kreskowkaId == "jonny_quest")
 then
     Rekomendacja r = new Rekomendacja();
@@ -2317,24 +2275,25 @@ end
 
 
 // =====================================
-// REKOMENDACJE - KOMPUTERY = TAK
+// REKOMENDACJE - KOMPUTERY
 // =====================================
 
 rule "Rekomendacja ReBoot"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == false)
-    Odpowiedz(pytanieId == "kowboje", tak == false)
-    Odpowiedz(pytanieId == "rozumiesz", tak == true)
-    Odpowiedz(pytanieId == "dzieciaki", tak == false)
-    Odpowiedz(pytanieId == "komputery", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wojsko", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kosmos", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kowboje", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zrozumienie", wybrane contains "tak")
+    Odpowiedz(pytanieId == "dzieciaki", wybrane contains "nie")
+    Odpowiedz(pytanieId == "komputery", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "reboot")
 then
     Rekomendacja r = new Rekomendacja();
@@ -2345,25 +2304,26 @@ end
 
 
 // =====================================
-// REKOMENDACJE - ABSURD = TAK
+// REKOMENDACJE - ABSURD
 // =====================================
 
 rule "Rekomendacja Jem"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == false)
-    Odpowiedz(pytanieId == "kowboje", tak == false)
-    Odpowiedz(pytanieId == "rozumiesz", tak == true)
-    Odpowiedz(pytanieId == "dzieciaki", tak == false)
-    Odpowiedz(pytanieId == "komputery", tak == false)
-    Odpowiedz(pytanieId == "absurd", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wojsko", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kosmos", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kowboje", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zrozumienie", wybrane contains "tak")
+    Odpowiedz(pytanieId == "dzieciaki", wybrane contains "nie")
+    Odpowiedz(pytanieId == "komputery", wybrane contains "nie")
+    Odpowiedz(pytanieId == "absurd", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "jem")
 then
     Rekomendacja r = new Rekomendacja();
@@ -2374,26 +2334,27 @@ end
 
 
 // =====================================
-// REKOMENDACJE - NIEUMARLYCH = TAK
+// REKOMENDACJE - NIEUMARLI
 // =====================================
 
 rule "Rekomendacja Mummies Alive"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == false)
-    Odpowiedz(pytanieId == "kowboje", tak == false)
-    Odpowiedz(pytanieId == "rozumiesz", tak == true)
-    Odpowiedz(pytanieId == "dzieciaki", tak == false)
-    Odpowiedz(pytanieId == "komputery", tak == false)
-    Odpowiedz(pytanieId == "absurd", tak == false)
-    Odpowiedz(pytanieId == "nieumarli", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wojsko", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kosmos", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kowboje", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zrozumienie", wybrane contains "tak")
+    Odpowiedz(pytanieId == "dzieciaki", wybrane contains "nie")
+    Odpowiedz(pytanieId == "komputery", wybrane contains "nie")
+    Odpowiedz(pytanieId == "absurd", wybrane contains "nie")
+    Odpowiedz(pytanieId == "nieumarli", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "mummies_alive")
 then
     Rekomendacja r = new Rekomendacja();
@@ -2405,21 +2366,22 @@ end
 
 rule "Rekomendacja Skeleton Warriors"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == false)
-    Odpowiedz(pytanieId == "kowboje", tak == false)
-    Odpowiedz(pytanieId == "rozumiesz", tak == true)
-    Odpowiedz(pytanieId == "dzieciaki", tak == false)
-    Odpowiedz(pytanieId == "komputery", tak == false)
-    Odpowiedz(pytanieId == "absurd", tak == false)
-    Odpowiedz(pytanieId == "nieumarli", tak == true)
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wojsko", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kosmos", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kowboje", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zrozumienie", wybrane contains "tak")
+    Odpowiedz(pytanieId == "dzieciaki", wybrane contains "nie")
+    Odpowiedz(pytanieId == "komputery", wybrane contains "nie")
+    Odpowiedz(pytanieId == "absurd", wybrane contains "nie")
+    Odpowiedz(pytanieId == "nieumarli", wybrane contains "tak")
+
     not Rekomendacja(kreskowkaId == "skeleton_warriors")
 then
     Rekomendacja r = new Rekomendacja();
@@ -2429,85 +2391,28 @@ then
 end
 
 
-// =====================================
-// REKOMENDACJE - NIEUMARLYCH = NIE
-// =====================================
-
-rule "Rekomendacja The World of David the Gnome"
+rule "Rekomendacja David the Gnome"
 when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == false)
-    Odpowiedz(pytanieId == "kowboje", tak == false)
-    Odpowiedz(pytanieId == "rozumiesz", tak == true)
-    Odpowiedz(pytanieId == "dzieciaki", tak == false)
-    Odpowiedz(pytanieId == "komputery", tak == false)
-    Odpowiedz(pytanieId == "absurd", tak == false)
-    Odpowiedz(pytanieId == "nieumarli", tak == false)
-    not Rekomendacja(kreskowkaId == "david_gnome")
+    Odpowiedz(pytanieId == "gra", wybrane contains "nie")
+    Odpowiedz(pytanieId == "celebryta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zwierzeta", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wielkie_roboty", wybrane contains "nie")
+    Odpowiedz(pytanieId == "film", wybrane contains "nie")
+    Odpowiedz(pytanieId == "postapo", wybrane contains "nie")
+    Odpowiedz(pytanieId == "miecze", wybrane contains "nie")
+    Odpowiedz(pytanieId == "wojsko", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kosmos", wybrane contains "nie")
+    Odpowiedz(pytanieId == "kowboje", wybrane contains "nie")
+    Odpowiedz(pytanieId == "zrozumienie", wybrane contains "tak")
+    Odpowiedz(pytanieId == "dzieciaki", wybrane contains "nie")
+    Odpowiedz(pytanieId == "komputery", wybrane contains "nie")
+    Odpowiedz(pytanieId == "absurd", wybrane contains "nie")
+    Odpowiedz(pytanieId == "nieumarli", wybrane contains "nie")
+
+    not Rekomendacja(kreskowkaId == "david_the_gnome")
 then
     Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("david_gnome");
-
-    insert(r);
-end
-
-
-// =====================================
-// REKOMENDACJE - ODJAZD = TAK
-// =====================================
-
-rule "Rekomendacja Inhumanoids"
-when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == false)
-    Odpowiedz(pytanieId == "kowboje", tak == false)
-    Odpowiedz(pytanieId == "rozumiesz", tak == false)
-    Odpowiedz(pytanieId == "odjazd", tak == true)
-    not Rekomendacja(kreskowkaId == "inhumanoids")
-then
-    Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("inhumanoids");
-
-    insert(r);
-end
-
-
-// =====================================
-// REKOMENDACJE - ODJAZD = NIE
-// =====================================
-
-rule "Rekomendacja Aeon Flux"
-when
-    Odpowiedz(pytanieId == "gra", tak == false)
-    Odpowiedz(pytanieId == "celebryta", tak == false)
-    Odpowiedz(pytanieId == "zwierzeta", tak == false)
-    Odpowiedz(pytanieId == "roboty", tak == false)
-    Odpowiedz(pytanieId == "film", tak == false)
-    Odpowiedz(pytanieId == "postapo", tak == false)
-    Odpowiedz(pytanieId == "miecze", tak == false)
-    Odpowiedz(pytanieId == "wojsko", tak == false)
-    Odpowiedz(pytanieId == "kosmos", tak == false)
-    Odpowiedz(pytanieId == "kowboje", tak == false)
-    Odpowiedz(pytanieId == "rozumiesz", tak == false)
-    Odpowiedz(pytanieId == "odjazd", tak == false)
-    not Rekomendacja(kreskowkaId == "aeon_flux")
-then
-    Rekomendacja r = new Rekomendacja();
-    r.setKreskowkaId("aeon_flux");
+    r.setKreskowkaId("david_the_gnome");
 
     insert(r);
 end

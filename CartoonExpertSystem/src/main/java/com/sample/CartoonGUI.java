@@ -3,21 +3,26 @@ package com.sample;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.Font;
-import java.awt.GridLayout;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
 
+import javax.swing.AbstractButton;
 import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
+import javax.swing.ButtonGroup;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.ScrollPaneConstants;
+import javax.swing.JRadioButton;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
+
+import com.sample.CartoonController.Question;
 
 public class CartoonGUI extends JFrame {
 
@@ -27,11 +32,18 @@ public class CartoonGUI extends JFrame {
 
     private JLabel titleLabel;
     private JLabel questionLabel;
-    private JScrollPane questionScrollPane;
     private JLabel statusLabel;
 
-    private JButton yesButton;
-    private JButton noButton;
+    private JPanel optionsPanel;
+    private JPanel optionsWrapper;
+
+    private JButton nextButton;
+
+    // Aktualne pytanie i przyciski opcji (rownolegle listy: id opcji <-> przycisk)
+
+    private Question currentQuestion;
+    private final List<String> optionIds = new ArrayList<>();
+    private final List<AbstractButton> optionButtons = new ArrayList<>();
 
     public CartoonGUI() {
 
@@ -41,7 +53,7 @@ public class CartoonGUI extends JFrame {
 
         setTitle("Cartoon Expert System");
 
-        setSize(650, 400);
+        setSize(650, 480);
 
         setLocationRelativeTo(null);
 
@@ -80,51 +92,39 @@ public class CartoonGUI extends JFrame {
 
         // Pytanie
 
-        questionLabel = new JLabel(
-            "",
-            SwingConstants.CENTER
-        );
+        questionLabel = new JLabel("", SwingConstants.CENTER);
 
         questionLabel.setFont(new Font("Arial", Font.PLAIN, 20));
 
-        // Przewijany obszar na pytanie / listê rekomendacji
+        // Opcje odpowiedzi (radio buttony albo checkboxy - budowane dynamicznie)
 
-        questionScrollPane = new JScrollPane(
-            questionLabel,
-            ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED,
-            ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER
+        optionsPanel = new JPanel();
+
+        optionsPanel.setLayout(
+            new BoxLayout(optionsPanel, BoxLayout.Y_AXIS)
         );
 
-        questionScrollPane.setBorder(BorderFactory.createEmptyBorder());
+        optionsWrapper = new JPanel(new FlowLayout(FlowLayout.CENTER));
 
-        questionScrollPane.getVerticalScrollBar().setUnitIncrement(16);
+        optionsWrapper.add(optionsPanel);
 
-        // Przyciski
+        JPanel centerPanel = new JPanel(new BorderLayout(10, 10));
 
-        yesButton = new JButton("TAK");
+        centerPanel.add(questionLabel, BorderLayout.NORTH);
 
-        noButton = new JButton("NIE");
+        centerPanel.add(optionsWrapper, BorderLayout.CENTER);
 
-        yesButton.setFont(new Font("Arial", Font.BOLD, 18));
+        // Przycisk zatwierdzania odpowiedzi
 
-        noButton.setFont(new Font("Arial", Font.BOLD, 18));
+        nextButton = new JButton("Dalej");
 
-        yesButton.addActionListener(e -> answer(true));
+        nextButton.setFont(new Font("Arial", Font.BOLD, 18));
 
-        noButton.addActionListener(e -> answer(false));
-
-        JPanel buttonsPanel = new JPanel(new GridLayout(1, 2, 20, 0));
-
-        buttonsPanel.add(yesButton);
-
-        buttonsPanel.add(noButton);
+        nextButton.addActionListener(e -> submitAnswer());
 
         // Status
 
-        statusLabel = new JLabel(
-            "Odpowiedz na pytanie",
-            SwingConstants.CENTER
-        );
+        statusLabel = new JLabel("", SwingConstants.CENTER);
 
         statusLabel.setFont(new Font("Arial", Font.PLAIN, 14));
 
@@ -132,32 +132,47 @@ public class CartoonGUI extends JFrame {
 
         mainPanel.add(titleLabel, BorderLayout.NORTH);
 
-        mainPanel.add(questionScrollPane, BorderLayout.CENTER);
+        mainPanel.add(centerPanel, BorderLayout.CENTER);
 
-        mainPanel.add(buttonsPanel, BorderLayout.SOUTH);
+        mainPanel.add(nextButton, BorderLayout.SOUTH);
 
         add(mainPanel, BorderLayout.CENTER);
 
         add(statusLabel, BorderLayout.SOUTH);
     }
 
-    private void answer(boolean answer) {
+    private void submitAnswer() {
 
-        String[] question = controller.getCurrentQuestion();
-
-        if (question == null) {
+        if (currentQuestion == null) {
             showRecommendations();
             return;
         }
 
-        String questionId = question[0];
+        List<String> selected = new ArrayList<>();
+
+        for (int i = 0; i < optionButtons.size(); i++) {
+
+            if (optionButtons.get(i).isSelected()) {
+                selected.add(optionIds.get(i));
+            }
+        }
+
+        if (selected.isEmpty()) {
+
+            statusLabel.setText(
+                currentQuestion.isMultiple()
+                    ? "Zaznacz co najmniej jedn¹ odpowiedŸ"
+                    : "Wybierz jedn¹ odpowiedŸ"
+            );
+
+            return;
+        }
 
         try {
 
-            yesButton.setEnabled(false);
-            noButton.setEnabled(false);
+            nextButton.setEnabled(false);
 
-            controller.answer(questionId, answer);
+            controller.answer(currentQuestion.getId(), selected);
 
             refreshQuestion();
 
@@ -173,49 +188,89 @@ public class CartoonGUI extends JFrame {
 
     private void refreshQuestion() {
 
-        String[] question = controller.getCurrentQuestion();
+        currentQuestion = controller.getCurrentQuestion();
 
-        if (question == null) {
+        if (currentQuestion == null) {
 
             showRecommendations();
 
             return;
         }
 
-        String textId = question[1];
-
         questionLabel.setText(
             "<html><div style='text-align:center; width:480px;'>"
-            + texts.getString(textId)
+            + texts.getString(currentQuestion.getTextId())
             + "</div></html>"
         );
 
-        scrollToTop();
+        buildOptions(currentQuestion);
 
-        statusLabel.setText("Wybierz TAK lub NIE");
+        statusLabel.setText(
+            currentQuestion.isMultiple()
+                ? "Zaznacz jedn¹ lub wiêcej odpowiedzi i kliknij Dalej"
+                : "Wybierz jedn¹ odpowiedŸ i kliknij Dalej"
+        );
 
-        yesButton.setEnabled(true);
+        nextButton.setEnabled(true);
+    }
 
-        noButton.setEnabled(true);
+    // Jednokrotny wybor -> JRadioButton + ButtonGroup,
+    // wielokrotny wybor -> JCheckBox
+
+    private void buildOptions(Question question) {
+
+        optionsPanel.removeAll();
+
+        optionIds.clear();
+
+        optionButtons.clear();
+
+        ButtonGroup group = new ButtonGroup();
+
+        for (String optionId : question.getOptions()) {
+
+            AbstractButton button;
+
+            if (question.isMultiple()) {
+
+                button = new JCheckBox(texts.getString(optionId));
+
+            } else {
+
+                button = new JRadioButton(texts.getString(optionId));
+
+                group.add(button);
+            }
+
+            button.setFont(new Font("Arial", Font.PLAIN, 18));
+
+            optionIds.add(optionId);
+
+            optionButtons.add(button);
+
+            optionsPanel.add(button);
+        }
+
+        optionsPanel.revalidate();
+
+        optionsPanel.repaint();
     }
 
     private void showRecommendations() {
 
-        questionLabel.setText(
-            "<html><center>Oto kreskówki, które mog¹ Ci siê spodobaæ!</center></html>"
-        );
+        currentQuestion = null;
 
-        yesButton.setVisible(false);
+        optionsWrapper.setVisible(false);
 
-        noButton.setVisible(false);
+        nextButton.setVisible(false);
 
         statusLabel.setText("Znalezione rekomendacje:");
 
-        List<String> recommendations =
-            controller.getRecommendations();
+        List<String> recommendations = controller.getRecommendations();
 
         StringBuilder result = new StringBuilder(
-            "<html><div style='text-align:center; width:480px;'>"
+            "<html><center>Oto kreskówki, które mog¹ Ci siê spodobaæ!"
+            + "<br><br>"
         );
 
         for (String id : recommendations) {
@@ -229,19 +284,9 @@ public class CartoonGUI extends JFrame {
             result.append("Brak rekomendacji.");
         }
 
-        result.append("</div></html>");
+        result.append("</center></html>");
 
         questionLabel.setText(result.toString());
-
-        scrollToTop();
-    }
-
-    private void scrollToTop() {
-
-        // Po zmianie treœci wracamy na pocz¹tek przewijanego obszaru
-        SwingUtilities.invokeLater(() ->
-            questionScrollPane.getVerticalScrollBar().setValue(0)
-        );
     }
 
     public static void main(String[] args) {
